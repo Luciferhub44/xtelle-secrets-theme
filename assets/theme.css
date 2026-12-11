@@ -124,3 +124,25 @@ footer a{color:#F3E7D3}
 .link-btn{background:none;border:0;color:var(--burnt);cursor:pointer;text-decoration:underline;font-size:.9rem}
 @media(max-width:860px){.hero,.split,.pdp,.bundle{grid-template-columns:1fr}.grid,.grid--4,.steps,.trust-row{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.site-nav{display:none}.hero-img{min-height:300px}}
 @media(max-width:560px){.grid,.grid--4,.steps,.trust-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* --- Appended: quick view, wishlist, ratings, marquee, popup, countdown, testimonials, comparison, instagram, lookbook, size guide, recently viewed, skeleton, breadcrumb, share, gift guide, glow club --- */
+.quick-view{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}.quick-view[hidden]{display:none}.quick-view__overlay{position:absolute;inset:0;background:rgba(43,29,18,.6)}.quick-view__panel{position:relative;background:var(--cream);border-radius:20px;max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px;max-height:90vh;overflow:auto}.quick-view__close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.8rem;cursor:pointer}.quick-view__media img{border-radius:14px;width:100%}
+.wishlist-button[aria-pressed="true"],.wishlist-button.is-active{background:var(--burnt);color:#fff;border-color:var(--burnt)}
+.rating-bars{margin-top:10px}.rating-bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.88rem}.rating-bar__track{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}.rating-bar__fill{display:block;height:100%;background:var(--gold)}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--cocoa);color:var(--cream);padding:10px 0}.marquee__track{display:inline-block;animation:marquee 28s linear infinite}.marquee__track span{padding:0 24px;font-weight:700}@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.popup{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(43,29,18,.6)}.popup[hidden]{display:none}.popup__panel{background:var(--cream);border-radius:20px;padding:32px;max-width:420px;width:92%;text-align:center;position:relative}.popup__close{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.6rem;cursor:pointer}
+.countdown{display:flex;gap:12px;flex-wrap:wrap}.countdown__unit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:64px}.countdown__unit strong{font-family:Fraunces,serif;font-size:1.5rem;display:block}.countdown__unit small{color:var(--muted)}
+.testimonials{position:relative}.testimonial-slide{display:none}.testimonial-slide.active{display:block}.testimonials__nav{display:flex;gap:10px;margin-top:14px}
+.comparison-table{width:100%;border-collapse:collapse;background:#fff}.comparison-table th,.comparison-table td{border:1px solid var(--line);padding:12px;text-align:left}.comparison-table th{background:var(--cream2)}
+.instagram-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.instagram-grid a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:1}.instagram-grid img{width:100%;height:100%;object-fit:cover}
+.lookbook{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.lookbook figure{margin:0}.lookbook img{border-radius:16px;width:100%}
+.size-guide table{width:100%;border-collapse:collapse;background:#fff}.size-guide th,.size-guide td{border:1px solid var(--line);padding:10px;text-align:left}
+.recently-viewed__grid .card__media{aspect-ratio:4/5}
+.skeleton__media{height:220px;border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,#fff 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}.skeleton__line{height:14px;border-radius:99px;background:var(--line);margin-top:10px;animation:shimmer 1.4s infinite}.skeleton__line--short{width:60%}@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.breadcrumb{font-size:.9rem;color:var(--muted);padding:16px 0 0}.breadcrumb a{color:var(--burnt);text-decoration:none}
+.share-buttons{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.share-buttons a{font-weight:700;text-decoration:none}
+.gift-guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gift-guide-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.glow-club{background:var(--brown);color:var(--cream);border-radius:24px;padding:36px;text-align:center}.glow-club h2{color:var(--cream)}
+.payment-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.payment-badge{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.8rem;font-weight:700}
+.form-errors{margin-bottom:14px}.pagination a,.pagination span{padding:6px 10px;text-decoration:none}
+@media(max-width:860px){.quick-view__panel{grid-template-columns:1fr}.instagram-grid,.lookbook,.gift-guide-cards{grid-template-columns:1fr 1fr}}

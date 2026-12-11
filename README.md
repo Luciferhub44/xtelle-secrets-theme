@@ -1,9 +1,26 @@
 # Xtelle Secrets — Shopify Theme
 
 A complete, premium editorial Shopify theme (Online Store 2.0) for
-**Xtelle Secrets** — Lagos, Nigeria, founded by Adaeze (Queen Xtelle,
-@queen_xtelle). **Shopify checkout is the only checkout.** There is no
-WhatsApp checkout and no Next.js code in this theme.
+**Xtelle Secrets** — Lagos, Nigeria, founded and curated by Esther.
+**Shopify checkout is the only checkout.**
+
+## Brand facts — verified 11 Dec 2026 (live Instagram profile read)
+
+- Brand account: **@xtelle_secrets**, display name “Xtelle Secrets | Skincare & Beauty”,
+  category Health/beauty, **2,385 posts, 4,482 followers, 469 following** (11 Dec 2026).
+- Founder/curator: **Esther**. @queen_xtelle is her personal/collab account — do not
+  attribute its followers to the brand.
+- Bio (verbatim): “Skincare, beauty & glow secrets / 8 years of Nigerian-made skincare +
+  beauty finds / Curated by Esther / Shop your next secret”. Tagline: **Ageless Skincare**.
+- Logo: gold silhouette of a woman's profile with long flowing hair, “XTELLE SECRETS” +
+  “Ageless Skincare” in gold serif on cream. Palette: metallic gold **#C9A227**, cream/ivory,
+  white, black, soft peach/pink, pale green accents. Products: white/cream bottles with
+  gold pumps/caps, cream boxes with gold text.
+- Shop domain: **xtellesecrets.ng**. Delivery: **worldwide shipping with DHL Express,
+  doorstep delivery** (Lagos is home base). Phone: +234 907 872 8561.
+- Address customers as **Queens**. Copy lines: “Shop your next secret”, “Your glow is a
+  promise we keep”, “A signature glow ritual”, and shop headline “THE LUMINOUS COLLECTION
+  — Reveal. Restore. Radiate. Naturally.”
 
 ## Install on Shopify
 
@@ -18,16 +35,21 @@ Full instructions: see [SHOPIFY.md](SHOPIFY.md).
 
 ```
 layout/theme.liquid          Base layout (fonts, meta, JSON-LD, cart drawer, search overlay)
-templates/                   index / product / collection / cart / search / page / 404 (.json)
+templates/                   111 files total: index / product / collection / cart / search / page / 404 / blog / article / list-collections / password / gift_card.liquid, plus customers/ (account, login, register, addresses, order, activate_account, reset_password)
 config/settings_schema.json  Theme settings (colours, fonts, announcement, free-shipping, trust badges, contact)
 config/settings_data.json    Default settings
 locales/en.default.json      English strings
-assets/theme.css, theme.js   Styles + cart drawer, quick-add, bundles, search, variants
-snippets/                    product-card, price, stars, trust-badges, cart-drawer, bundle, upsell, meta-tags
-sections/                    header, announcement-bar, hero, featured-collection, rituals,
-                             bundle-builder, story, benefits, reviews, faq, newsletter, footer,
-                             main-product, main-collection, main-cart, main-search, main-page, main-404
-data/products.json           Catalogue reference (25 products, same as the CSV)
+assets/theme.css, theme.js, theme-sections.css, theme-product.css   Styles + cart drawer, quick-add, bundles, search, variants, quick view, wishlist, recently viewed, countdown, popup, testimonials slider
+snippets/                    product-card, price, stars, trust-badges, cart-drawer, bundle, upsell, meta-tags, quick-view, product-media, variant-picker, quantity-selector, accordion, rating-summary, review-card, breadcrumb, pagination, social-icons, payment-icons, share-buttons, wishlist-button, countdown, badge, skeleton, form-errors, announcement-message, recently-viewed
+sections/                    45 sections: header, announcement-bar, announcement-countdown, hero, featured-collection, featured-product, rituals,
+                             bundle-builder, story, benefits, reviews, testimonials-slider, faq, newsletter, newsletter-popup, footer,
+                             main-product, main-collection, main-cart, main-search, main-page, main-404, main-account, main-login,
+                             main-password, blog-list, article-main, collection-banner, image-with-text, video-section,
+                             ingredient-spotlight, how-it-works, comparison-table, instagram-feed, lookbook, product-recommendations,
+                             recently-viewed, gift-guide, glow-club, shipping-info, size-guide, marquee, contact-form, visit-us, list-collections
+preview/                     Static multi-page preview (home, product, shop, rituals) — see "Preview without a Shopify store" in SHOPIFY.md
+data/products.json           Catalogue reference (27 products, same as the CSV)
+data/reviews-sample.json     6 SAMPLE reviews (clearly marked — replace with real reviews before launch)
 public/shopify-products.csv  Shopify-ready product import (prices only where verified)
 preview/index.html           Static single-page preview (host on Vercel for review — NOT the theme)
 ```
@@ -52,19 +74,37 @@ preview/index.html           Static single-page preview (host on Vercel for revi
 8. Upsell / cross-sell — "Pairs well with" on product pages + "Frequently
    bought together" in the cart drawer
 9. Reviews section (home + product), reusable `stars` snippet
-10. Rituals (6), founder story, social proof (8 years, 23K community), FAQ,
+10. Rituals (6), founder story, social proof (8 years, 4,482 followers), FAQ,
     newsletter, footer with Instagram @xtelle_secrets, +2349078728561,
     Lagos, Mon–Sat 09:00–17:00
 11. Shopify-native — JSON templates, theme settings, SEO meta + Product
     JSON-LD, responsive/mobile-first, accessible (skip link, aria labels)
+12. Quick view modal (fetches `/products/<handle>.js`), wishlist
+    (localStorage, header count), recently viewed (localStorage), newsletter
+    popup (once per session, gated by `popup_enabled`), countdown, rating
+    breakdown bars, share buttons, gift wrap toggle (gated by
+    `gift_wrap_enabled`), cart note, collection tag filters + pagination,
+    payment badges (text only), breadcrumb, size-guide link, delivery
+    estimate line, Glow Club settings, customer templates (login / register /
+    account / addresses / order), gift card template, and a recommendations
+    slot on product pages via the upsell snippet ("Pairs well with")
 
 ## Prices — verified vs placeholder (important)
 
-- **Only verified price:** XS Skin Glow Oil — 200ml **₦20,000**, 100ml **₦10,500**
-  (variants in the CSV).
-- **All other 24 products have NO price.** The theme shows "Price on enquiry"
+- **Only two verified prices:** XS Skin Glow Oil — 200ml **₦20,000**, 100ml **₦10,500**;
+  **Eye Revive Mask — ₦15,000** (reusable cooling eye mask, colours Lavender, Pink,
+  Blue, Silver — 4 colour variants in the CSV, each ₦15,000).
+- **All other 25 products have NO price.** The theme shows "Price on enquiry"
   and the CSV leaves `Variant Price` blank. Set prices in Shopify admin once
-  Adaeze confirms them. **No prices were invented.**
+  Esther confirms them. **No prices were invented.**
+- New in the catalogue: **Stretch Mark Soap** (no price) — “This isn't just a soap, it's a
+  moment of care… gently melts away to reveal skin that feels softer, smoother and more
+  confident.” **Goat Milk Cleansing Bar is 115g** (“Cleanses • Nourishes • Softens”).
+  **XS Herbal Exfoliating Face Wash is 200ml, Product Code 103** — ingredients: African
+  black soap, aloe vera, tea tree oil, lavender oil, honey, grapeseed oil, jojoba oil,
+  salicylic acid, Aqua; benefits: deep cleanse, revitalizes, relieves sunburn, removes
+  blackheads, whiteheads, acne scars, dark spots, hyperpigmentation. **XS Lightening
+  Lotion is 200ml.** See `data/products.json` and the CSV for the full 27-product list.
 - Sample reviews are marked SAMPLE everywhere and must be replaced with real
   reviews in the theme editor / a reviews app before launch.
 

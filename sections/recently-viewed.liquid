@@ -1,0 +1,14 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div data-recently-viewed>
+    <div class="grid grid--4" data-recently-viewed-grid>{% render 'skeleton' %}</div>
+  </div>
+  <noscript><p class="muted small">Recently viewed products appear here when JavaScript is enabled. Your recently viewed items are stored only in your own browser.</p></noscript>
+  <p class="muted small" data-recently-viewed-empty>Products you have viewed will appear here — stored only in your own browser, never shared.</p>
+</div></section>
+{% schema %}
+{"name": "Recently viewed", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Back for more"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed."}
+], "presets": [{"name": "Recently viewed"}]}
+{% endschema %}

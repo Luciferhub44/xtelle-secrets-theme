@@ -1,0 +1,28 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <p>{{ section.settings.intro }}</p>
+  <ol class="steps" style="margin-top: 20px;">
+    {%- for block in section.blocks -%}
+      <li class="step" {{ block.shopify_attributes }}>
+        <span class="monogram">{{ block.settings.number }}</span>
+        <h3>{{ block.settings.title }}</h3>
+        <p class="muted">{{ block.settings.text }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+</div></section>
+{% schema %}
+{"name": "How it works", "max_blocks": 3, "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Xtelle ritual"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Three steps. Every day."},
+  {"type": "textarea", "id": "intro", "label": "Intro", "default": "Consistency more than perfection. Cleanse, moisturise, refine — and give your skin time."}
+], "blocks": [{"type": "step", "name": "Step", "settings": [
+  {"type": "text", "id": "number", "label": "Step number", "default": "01"},
+  {"type": "text", "id": "title", "label": "Step title", "default": "Cleanse"},
+  {"type": "textarea", "id": "text", "label": "Step text", "default": "Start with a clean base, morning and night."}
+]}], "presets": [{"name": "How it works", "blocks": [
+  {"type": "step", "settings": {"number": "01", "title": "Cleanse", "text": "Start with a clean base, morning and night."}},
+  {"type": "step", "settings": {"number": "02", "title": "Moisturise", "text": "Lock in moisture so skin feels soft and comfortable."}},
+  {"type": "step", "settings": {"number": "03", "title": "Refine", "text": "Finish with your glow step — even tone, soft radiance."}}
+]}]}
+{% endschema %}

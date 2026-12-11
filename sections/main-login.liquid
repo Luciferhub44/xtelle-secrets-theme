@@ -1,0 +1,83 @@
+<div class="wrap" style="padding:48px 0;max-width:560px">
+  {%- if template.name == 'customers.register' -%}
+    <p class="eyebrow">Xtelle Secrets</p>
+    <h1>Create an account</h1>
+    <p class="muted">Join Xtelle Secrets to keep track of your orders.</p>
+    {% form 'create_customer' %}
+      {% render 'form-errors' %}
+      <label for="register-first-name">First name
+        <input type="text" id="register-first-name" name="customer[first_name]" autocomplete="given-name">
+      </label>
+      <label for="register-last-name">Last name
+        <input type="text" id="register-last-name" name="customer[last_name]" autocomplete="family-name">
+      </label>
+      <label for="register-email">Email
+        <input type="email" id="register-email" name="customer[email]" autocomplete="email" required>
+      </label>
+      <label for="register-password">Password
+        <input type="password" id="register-password" name="customer[password]" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="button">Create account</button>
+    {% endform %}
+    <p>Already have an account? <a href="/account/login">Sign in</a></p>
+  {%- elsif template.name == 'customers.activate_account' -%}
+    <p class="eyebrow">Xtelle Secrets</p>
+    <h1>Activate your account</h1>
+    <p class="muted">Choose a password to activate your account.</p>
+    {% form 'activate_customer_password' %}
+      {% render 'form-errors' %}
+      <label for="activate-password">Password
+        <input type="password" id="activate-password" name="customer[password]" autocomplete="new-password" required>
+      </label>
+      <label for="activate-password-confirmation">Confirm password
+        <input type="password" id="activate-password-confirmation" name="customer[password_confirmation]" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="button">Activate account</button>
+    {% endform %}
+  {%- elsif template.name == 'customers.reset_password' -%}
+    <p class="eyebrow">Xtelle Secrets</p>
+    <h1>Reset your password</h1>
+    <p class="muted">Choose a new password for your account.</p>
+    {% form 'reset_customer_password' %}
+      {% render 'form-errors' %}
+      <label for="reset-password">New password
+        <input type="password" id="reset-password" name="customer[password]" autocomplete="new-password" required>
+      </label>
+      <label for="reset-password-confirmation">Confirm new password
+        <input type="password" id="reset-password-confirmation" name="customer[password_confirmation]" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="button">Reset password</button>
+    {% endform %}
+  {%- else -%}
+    <div id="login">
+      <p class="eyebrow">Xtelle Secrets</p>
+      <h1>Sign in</h1>
+      <p class="muted">Welcome back.</p>
+      {% form 'customer_login' %}
+        {% render 'form-errors' %}
+        <label for="login-email">Email
+          <input type="email" id="login-email" name="customer[email]" autocomplete="email" required>
+        </label>
+        <label for="login-password">Password
+          <input type="password" id="login-password" name="customer[password]" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="button">Sign in</button>
+      {% endform %}
+      <p><a href="/account/login#recover">Forgot your password?</a></p>
+      <p>New here? <a href="/account/register">Create an account</a></p>
+    </div>
+    <div id="recover" style="margin-top:40px">
+      <h2>Reset your password</h2>
+      <p class="muted">We will send you an email to reset your password.</p>
+      {% form 'recover_customer_password' %}
+        {% render 'form-errors' %}
+        <label for="recover-email">Email
+          <input type="email" id="recover-email" name="email" autocomplete="email" required>
+        </label>
+        <button type="submit" class="button button--ghost">Send reset email</button>
+      {% endform %}
+      <p><a href="/account/login">Back to sign in</a></p>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}{"name": "Login / account forms", "settings": []}{% endschema %}

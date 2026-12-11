@@ -1,0 +1,40 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="split">
+    <div>
+      {%- form 'contact', id: 'contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="notice">Thank you — your message has been sent. We will reply as soon as we can, Monday to Saturday, 09:00–17:00.</p>
+        {%- elsif form.errors -%}
+          <p class="notice">Please check the form and try again: {{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <label for="contact-name">Name</label>
+        <input id="contact-name" type="text" name="contact[name]" required autocomplete="name">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" type="email" name="contact[email]" required autocomplete="email">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="contact[body]" rows="5" required></textarea>
+        <button type="submit" class="button button--primary">{{ section.settings.button_text }}</button>
+      {%- endform -%}
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <p><strong>Phone:</strong> <a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a></p>
+      <p><strong>Hours:</strong> {{ section.settings.hours }}</p>
+      <p><strong>Location:</strong> {{ section.settings.location }}</p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noopener">@xtelle_secrets</a></p>
+      <p class="muted">{{ section.settings.note }}</p>
+    </div>
+  </div>
+</div></section>
+{% schema %}
+{"name": "Contact form", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Talk to us"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "We would love to hear from you."},
+  {"type": "text", "id": "button_text", "label": "Button text", "default": "Send message"},
+  {"type": "text", "id": "phone", "label": "Phone", "default": "+2349078728561"},
+  {"type": "text", "id": "hours", "label": "Hours", "default": "Mon–Sat 09:00–17:00"},
+  {"type": "text", "id": "location", "label": "Location", "default": "Lagos, Nigeria"},
+  {"type": "textarea", "id": "note", "label": "Note", "default": "For orders and delivery questions, include your order details so we can help faster."}
+], "presets": [{"name": "Contact form"}]}
+{% endschema %}

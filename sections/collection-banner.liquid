@@ -1,0 +1,26 @@
+<section class="collection-banner">
+  {%- if collection.image -%}
+    <div class="collection-banner__image">
+      {{ collection.image | image_url: width: 1800 | image_tag: alt: collection.title }}
+    </div>
+  {%- else -%}
+    <div class="collection-banner__image collection-banner__image--fallback" style="background: linear-gradient(135deg, #2B1D12 0%, #A8622C 55%, #C9A227 100%); min-height: 280px;"></div>
+  {%- endif -%}
+  <div class="wrap">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ collection.title | default: section.settings.fallback_title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="lede">{{ collection.description }}</p>
+    {%- elsif section.settings.description != blank -%}
+      <p class="lede">{{ section.settings.description }}</p>
+    {%- endif -%}
+    <p class="muted">{{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</p>
+  </div>
+</section>
+{% schema %}
+{"name": "Collection banner", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Xtelle Secrets · Lagos, Nigeria"},
+  {"type": "text", "id": "fallback_title", "label": "Fallback title (when no collection)", "default": "THE LUMINOUS COLLECTION"},
+  {"type": "textarea", "id": "description", "label": "Fallback description (when the collection has none)", "default": "Reveal. Restore. Radiate. Naturally. Curated rituals for healthy-looking, glowing skin — made in Lagos, loved worldwide. Shop your next secret, Queens."}
+], "presets": [{"name": "Collection banner"}]}
+{% endschema %}

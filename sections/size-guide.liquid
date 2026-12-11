@@ -1,0 +1,42 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <p>{{ section.settings.intro }}</p>
+  <div style="overflow-x: auto; margin-top: 20px;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #2B1D12;">Size</th>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #2B1D12;">Price</th>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #2B1D12;">Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;"><strong>XS Skin Glow Oil — 100ml</strong></td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;">₦10,500</td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;" class="muted">Trying the ritual, or travel</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;"><strong>XS Skin Glow Oil — 200ml</strong></td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;">₦20,000</td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;" class="muted">Your everyday glow, best value</td>
+        </tr>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;"><strong>Other sizes</strong></td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;">See the product page</td>
+          <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;" class="muted">Other products are priced in Shopify admin</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin-top: 12px;">{{ section.settings.note }}</p>
+  <p><a class="button button--primary" href="/products/xs-skin-glow-oil">Shop the Glow Oil</a></p>
+</div></section>
+{% schema %}
+{"name": "Size guide", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Sizes & prices"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Glow Oil sizes."},
+  {"type": "textarea", "id": "intro", "label": "Intro", "default": "The XS Skin Glow Oil comes in two sizes. Choose the one that fits your ritual."},
+  {"type": "textarea", "id": "note", "label": "Note", "default": "Prices shown here are the verified Glow Oil prices only (100ml ₦10,500, 200ml ₦20,000). All other products are priced in Shopify admin — see each product page."}
+], "presets": [{"name": "Size guide"}]}
+{% endschema %}

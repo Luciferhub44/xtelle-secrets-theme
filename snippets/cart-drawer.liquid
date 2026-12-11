@@ -2,7 +2,7 @@
 <div id="cart-drawer" class="drawer-overlay" hidden role="dialog" aria-label="Your bag" aria-modal="true">
   <aside class="drawer">
     <div class="drawer__head"><h2>Your bag <span data-cart-count>0</span></h2><button data-close-cart aria-label="Close bag">✕</button></div>
-    <div id="shipping-bar-message" class="small muted">Free Lagos delivery on orders over {{ settings.free_shipping_threshold | money }}</div>
+    <div id="shipping-bar-message" class="small muted">Free delivery on orders over {{ settings.free_shipping_threshold | money }} — worldwide via DHL Express</div>
     <div class="shipping-bar"><div id="shipping-bar-fill" class="shipping-bar__fill"></div></div>
     <p id="cart-empty">Your bag is empty. <a href="{{ routes.all_products_collection_url }}">Browse the shop →</a></p>
     <ul id="cart-drawer-items" class="cart-list"></ul>

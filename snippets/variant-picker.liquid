@@ -1,0 +1,8 @@
+{% comment %}variant-picker.liquid — Expects `product`. Pill buttons for variants with data-variant-id, disabled when unavailable.{% endcomment %}
+{%- if product.variants.size > 1 -%}
+  <div class="variant-pills" role="group" aria-label="{{ product.options.first }}">
+    {%- for variant in product.variants -%}
+      <button type="button" data-variant-id="{{ variant.id }}" class="{% if variant == product.selected_or_first_available_variant %}active{% endif %}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% if variant.price > 0 %} &mdash; {{ variant.price | money }}{% endif %}</button>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

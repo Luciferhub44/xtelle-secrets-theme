@@ -1,0 +1,9 @@
+<div class="marquee" role="presentation" aria-hidden="true">
+  <span>{{ section.settings.text }}</span>
+</div>
+<p class="visually-hidden">{{ section.settings.text }}</p>
+{% schema %}
+{"name": "Marquee", "settings": [
+  {"type": "textarea", "id": "text", "label": "Marquee text (separate items with ✦)", "default": "Your skin. Your ritual. Your glow. ✦ Lagos, Nigeria ✦ Xtelle Secrets ✦ Est. 2018"}
+], "presets": [{"name": "Marquee"}]}
+{% endschema %}

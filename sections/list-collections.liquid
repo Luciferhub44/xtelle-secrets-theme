@@ -1,0 +1,33 @@
+<div class="wrap" style="padding-top:32px;padding-bottom:40px">
+  <p class="eyebrow">Shop</p>
+  <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">{{ section.settings.heading }}</h1>
+  <p>{{ section.settings.subheading }}</p>
+  {%- if collections.size > 0 -%}
+    <div class="grid grid--4" style="margin-top:24px">
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'frontpage' and collection.all_products_count == 0 -%}
+          <article class="card">
+            <a class="card__media" href="{{ collection.url }}">
+              {%- if collection.featured_image -%}
+                {{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: collection.title }}
+              {%- else -%}
+                <span class="monogram">{{ collection.title | truncate: 2, '' | upcase }}</span>
+              {%- endif -%}
+            </a>
+            <h3><a href="{{ collection.url }}" style="text-decoration:none">{{ collection.title }}</a></h3>
+            <p class="muted small">{{ collection.all_products_count }} product{% if collection.all_products_count != 1 %}s{% endif %}</p>
+            <a class="button button--ghost button--small" href="{{ collection.url }}">Shop {{ collection.title }} →</a>
+          </article>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="notice"><p><strong>No collections yet.</strong> Create collections in Shopify admin (Products → Collections) — for example one per ritual: Glow, Even Tone, Clear Skin, Caramel Glow, Tone Refining and Skin Confidence Duo.</p></div>
+  {%- endif -%}
+</div>
+{% schema %}
+{"name": "List collections", "settings": [
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection."},
+  {"type": "textarea", "id": "subheading", "label": "Subheading", "default": "Rituals, not shelves. Pick the routine that fits your skin goal."}
+]}
+{% endschema %}

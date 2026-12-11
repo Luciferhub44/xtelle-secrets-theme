@@ -1,0 +1,23 @@
+{% comment %}quick-view.liquid — Quick view modal. JS fills it from /products/<handle>.js. Expects nothing; markup is filled by theme.js.{% endcomment %}
+<div id="quick-view" class="quick-view" data-quick-view hidden role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="quick-view__overlay" data-quick-view-close></div>
+  <div class="quick-view__panel">
+    <button class="quick-view__close" data-quick-view-close aria-label="Close quick view">&times;</button>
+    <div class="quick-view__media"><img data-quick-view-image src="" alt="" width="800" height="800"><span class="monogram" data-quick-view-monogram></span></div>
+    <div class="quick-view__info">
+      <h3 data-quick-view-title></h3>
+      <p class="price" data-quick-view-price></p>
+      <p class="muted small" data-quick-view-description></p>
+      <form action="{{ routes.cart_add_url }}" method="post" data-quick-view-form>
+        <input type="hidden" name="id" value="" data-quick-view-variant>
+        <label class="qty"><span class="visually-hidden">Quantity</span>
+          <button type="button" data-qty-minus aria-label="Decrease quantity">&minus;</button>
+          <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+          <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+        </label>
+        <button type="submit" class="button button--primary">Add to bag</button>
+      </form>
+      <p><a href="#" data-quick-view-link>View full product &rarr;</a></p>
+    </div>
+  </div>
+</div>

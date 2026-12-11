@@ -1,0 +1,40 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="comparison-table" style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #2B1D12;">{{ section.settings.column_label }}</th>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #A8622C;">Xtelle Secrets</th>
+          <th style="text-align: left; padding: 12px; border-bottom: 2px solid #2B1D12;">A generic shelf of products</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;"><strong>{{ block.settings.label }}</strong></td>
+            <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;">{{ block.settings.xtelle }}</td>
+            <td style="padding: 12px; border-bottom: 1px solid #E8DCC8;" class="muted">{{ block.settings.generic }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small" style="margin-top: 12px;">{{ section.settings.note }}</p>
+</div></section>
+{% schema %}
+{"name": "Comparison table", "max_blocks": 6, "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why Xtelle"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "A different way to care for your skin."},
+  {"type": "text", "id": "column_label", "label": "First column label", "default": "How you shop"},
+  {"type": "textarea", "id": "note", "label": "Note", "default": "This table compares approach, not results — no efficacy claims or percentages are made here."}
+], "blocks": [{"type": "row", "name": "Comparison row", "settings": [
+  {"type": "text", "id": "label", "label": "Row label", "default": "Choosing products"},
+  {"type": "text", "id": "xtelle", "label": "Xtelle Secrets", "default": "Curated rituals, chosen for you"},
+  {"type": "text", "id": "generic", "label": "A generic shelf of products", "default": "Guessing from a crowded shelf"}
+]}], "presets": [{"name": "Comparison table", "blocks": [
+  {"type": "row", "settings": {"label": "Choosing products", "xtelle": "Curated rituals, chosen for you", "generic": "Guessing from a crowded shelf"}},
+  {"type": "row", "settings": {"label": "Sticking with it", "xtelle": "Consistency, step by step", "generic": "Quick fixes, then giving up"}},
+  {"type": "row", "settings": {"label": "Guidance", "xtelle": "Founder guidance from Esther", "generic": "No guidance at all"}}
+]}]}
+{% endschema %}

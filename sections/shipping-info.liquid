@@ -1,0 +1,29 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="trust-row" style="margin-top: 20px;">
+    {%- for block in section.blocks -%}
+      <div class="trust-badge" {{ block.shopify_attributes }}>
+        <strong>{{ block.settings.title }}</strong>
+        <span class="muted">{{ block.settings.text }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+  <p style="margin-top: 16px;">{{ section.settings.delivery_note }}</p>
+  <p class="muted">Free delivery on orders over {{ settings.free_shipping_threshold | money }} — worldwide via DHL Express.</p>
+  <p class="muted">{{ section.settings.returns_note }}</p>
+</div></section>
+{% schema %}
+{"name": "Shipping info", "max_blocks": 4, "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Delivery & returns"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Getting your glow to you."},
+  {"type": "textarea", "id": "delivery_note", "label": "Delivery note", "default": "Worldwide delivery via DHL Express, doorstep delivery. Delivery options and times are shown at checkout."},
+  {"type": "textarea", "id": "returns_note", "label": "Returns note", "default": "Returns within 7 days for damaged or wrong items — contact us and we will make it right."}
+], "blocks": [{"type": "info", "name": "Delivery info", "settings": [
+  {"type": "text", "id": "title", "label": "Title", "default": "Worldwide delivery (DHL Express)"},
+  {"type": "textarea", "id": "text", "label": "Text", "default": "Worldwide delivery via DHL Express, doorstep delivery. Free delivery on orders over the threshold set in Shopify admin."}
+]}], "presets": [{"name": "Shipping info", "blocks": [
+  {"type": "info", "settings": {"title": "Worldwide delivery (DHL Express)", "text": "Worldwide delivery via DHL Express, doorstep delivery. Free delivery on orders over the threshold set in Shopify admin."}},
+  {"type": "info", "settings": {"title": "Worldwide shipping (DHL Express)", "text": "We ship worldwide via DHL Express, doorstep delivery. Delivery options and times are shown at checkout."}},
+  {"type": "info", "settings": {"title": "Free delivery", "text": "Free delivery on orders over the theme threshold — worldwide via DHL Express; see the amount at checkout."}}
+]}]}
+{% endschema %}

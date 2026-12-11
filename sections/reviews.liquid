@@ -3,11 +3,7 @@
   <p class="sample-note"><strong>Sample reviews</strong> — these are placeholder reviews written for the theme demo. Replace them with real customer reviews in the theme editor (Reviews section blocks) or a reviews app before launch. Do not present samples as real.</p>
   <div class="grid" style="margin-top:20px">
     {%- for block in section.blocks -%}
-      <article class="review-card" {{ block.shopify_attributes }}>
-        {% render 'stars', rating: block.settings.rating %}
-        <blockquote>“{{ block.settings.quote }}”</blockquote>
-        <p><strong>{{ block.settings.name }}</strong><br><span class="muted small">{{ block.settings.detail }}</span></p>
-      </article>
+      {% render 'review-card', rating: block.settings.rating, quote: block.settings.quote, name: block.settings.name, detail: block.settings.detail, sample: true %}
     {%- endfor -%}
   </div>
 </div></section>
@@ -18,11 +14,11 @@
   {"type": "text", "id": "name", "label": "Name", "default": "Sample Customer"},
   {"type": "text", "id": "detail", "label": "Detail", "default": "Verified buyer · Lagos"}
 ]}], "presets": [{"name": "Reviews", "blocks": [
-  {"type": "review", "settings": {"rating": 5, "quote": "My skin has never felt this soft. The Glow Oil sinks in and the glow lasts all day.", "name": "Adaeze's Customer", "detail": "Verified buyer · Lagos"}},
+  {"type": "review", "settings": {"rating": 5, "quote": "My skin has never felt this soft. The Glow Oil sinks in and the glow lasts all day.", "name": "Sample Customer", "detail": "Verified buyer · Lagos"}},
   {"type": "review", "settings": {"rating": 5, "quote": "I finally have a routine I can stick to. Cleanse, oil, done — and my skin shows it.", "name": "Sample Customer", "detail": "Verified buyer · Abuja"}},
   {"type": "review", "settings": {"rating": 5, "quote": "The Tone Refining Body Oil is my everyday now. Even tone, no greasy feeling.", "name": "Sample Customer", "detail": "Verified buyer · Lagos"}},
   {"type": "review", "settings": {"rating": 4, "quote": "The Caramel Glow Lotion was made for my skin. Rich, warm glow, no ashy finish.", "name": "Sample Customer", "detail": "Verified buyer · Port Harcourt"}},
-  {"type": "review", "settings": {"rating": 5, "quote": "Eight years in and still my go-to. Adaeze explains skincare like a friend who knows.", "name": "Sample Customer", "detail": "Verified buyer · Lagos"}},
+  {"type": "review", "settings": {"rating": 5, "quote": "Eight years in and still my go-to. Esther explains skincare like a friend who knows.", "name": "Sample Customer", "detail": "Verified buyer · Lagos"}},
   {"type": "review", "settings": {"rating": 5, "quote": "The box alone made my day — Your glow has arrived. And it did.", "name": "Sample Customer", "detail": "Verified buyer · Ibadan"}}
 ]}]}
 {% endschema %}

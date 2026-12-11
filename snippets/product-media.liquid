@@ -1,0 +1,6 @@
+{% comment %}product-media.liquid — Expects `product`. Renders featured media or a monogram fallback, like product-card.{% endcomment %}
+{%- if product.featured_media -%}
+  {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'lazy', alt: product.title }}
+{%- else -%}
+  <div class="card__media"><span class="monogram">{{ product.title | remove: 'XS ' | remove: 'Xtelle ' | truncate: 2, '' | upcase }}</span></div>
+{%- endif -%}

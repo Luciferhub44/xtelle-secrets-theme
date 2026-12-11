@@ -20,11 +20,13 @@ shopify theme check       # lint / validation
 
 1. Shopify admin → **Products → Import** → upload
    `public/shopify-products.csv` (also in the repo root copy).
-2. The CSV has **25 products / 26 variant rows**, Vendor `Xtelle Secrets`,
+2. The CSV has **27 products / 31 variant rows**, Vendor `Xtelle Secrets`,
    Type = category, Tags = category + ritual (+ badge).
-3. `Variant Price` is filled **only** for XS Skin Glow Oil:
-   200ml **₦20,000**, 100ml **₦10,500**. Every other variant is blank —
-   fill prices in Shopify admin once Adaeze confirms them. Do not invent prices.
+3. `Variant Price` is filled for **only two products** — XS Skin Glow Oil:
+   200ml **₦20,000**, 100ml **₦10,500**; and Eye Revive Mask:
+   **₦15,000** in each of its 4 colours (Lavender, Pink, Blue, Silver).
+   Every other variant is blank —
+   fill prices in Shopify admin once Esther confirms them. Do not invent prices.
    Products with no price show "Price on enquiry" in the theme and should not
    be published for sale until priced.
 4. `Image Src` is blank for every product: upload real Xtelle product photos
@@ -48,6 +50,12 @@ shopify theme check       # lint / validation
 - **Theme settings** (Online Store → Themes → Customize → Theme settings):
   colours, announcement messages, free-shipping threshold
   (default ₦50,000, stored in kobo: 5000000), trust badges, phone, hours.
+  New settings: heading scale (Typography), button style (Buttons),
+  announcement countdown date + toggle, newsletter popup (enabled /
+  heading / text), gift wrap (enabled / label), Glow Club (enabled /
+  heading), social links (Instagram default
+  https://instagram.com/xtelle_secrets/, TikTok blank), payment badges
+  toggle, delivery estimate text.
 - **Discounts:** the bundle builder shows a % saving; create the matching
   discount in Shopify admin → Discounts (e.g. "Ritual set — 10% off") and
   tell customers at checkout. The theme does not invent a discount code.
@@ -55,10 +63,30 @@ shopify theme check       # lint / validation
   Replace them in the Reviews section blocks (theme editor) or install a
   reviews app and wire `product.metafields.reviews.rating` /
   `product.metafields.reviews.count`. Do not present samples as real.
+  `data/reviews-sample.json` holds 6 sample reviews for reference only.
+- **Quick view / wishlist / recently viewed:** the quick-view modal fetches
+  `/products/<handle>.js`; the wishlist and recently-viewed lists live in
+  the browser's localStorage (`xtelle-wishlist`, `xtelle-recently-viewed`).
+- **Popup:** the newsletter popup shows once per session and only when
+  `popup_enabled` is on in theme settings.
+- **Gift wrap:** the cart gift-wrap checkbox only appears when
+  `gift_wrap_enabled` is on; set up gift wrap in Shopify admin.
+- **Customer templates & gift card:** `templates/customers/` (login,
+  register, account, addresses, order) and `templates/gift_card.liquid`
+  are included; enable customer accounts and gift cards in Shopify admin.
+- **Verified-price rule:** only XS Skin Glow Oil (₦20,000 / 200ml, ₦10,500 / 100ml)
+  and Eye Revive Mask (₦15,000) have verified prices. Every other product shows
+  "Price on enquiry" until priced in Shopify admin. No prices, reviews,
+  stock levels or delivery promises are invented anywhere in the theme.
 - **Metafields (optional, product page accordions):**
-  `custom.how_to_use` (text) and `custom.ingredients` (text).
-- **Payments & shipping:** set up Shopify Payments / your gateway and Lagos
-  delivery zones in Settings → Shipping and delivery. Checkout is Shopify
+  `custom.how_to_use` (text) and `custom.ingredients` (text). For XS Herbal
+  Exfoliating Face Wash (200ml, Product Code 103), set `custom.ingredients` to:
+  African black soap, aloe vera, tea tree oil, lavender oil, honey, grapeseed
+  oil, jojoba oil, salicylic acid, Aqua. New products: Eye Revive Mask
+  (₦15,000, colours Lavender/Pink/Blue/Silver) and Stretch Mark Soap (no price).
+- **Payments & shipping:** set up Shopify Payments / your gateway and worldwide
+  shipping zones (DHL Express, doorstep delivery; Lagos is home base) in
+  Settings → Shipping and delivery. Shop domain: xtellesecrets.ng. Checkout is Shopify
   checkout only — the theme's "Buy it now" goes straight to `/checkout`.
 
 ## 4. Replace placeholder imagery
@@ -66,6 +94,11 @@ shopify theme check       # lint / validation
 - Hero / founder photos default to Unsplash lifestyle images. In the theme
   editor, open the Hero and Founder story sections and pick real Xtelle
   photos (image picker).
+- Logo: use the real Xtelle Secrets logo — gold silhouette of a woman's profile
+  with long flowing hair, “XTELLE SECRETS” + “Ageless Skincare” in gold serif on
+  cream — uploaded in Shopify (Theme settings → Logo). Do not generate a logo.
+  Palette: metallic gold #C9A227, cream/ivory, white, black, soft peach/pink,
+  pale green accents; products are white/cream bottles with gold pumps/caps.
 - Product cards show a monogram tile until product media is uploaded.
 
 ## 5. Preview without a Shopify store

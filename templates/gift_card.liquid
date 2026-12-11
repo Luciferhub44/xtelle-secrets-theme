@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift card — Xtelle Secrets</title>
+  <style>
+    :root { --cream: #F6EFE3; --cocoa: #2B1D12; --caramel: #A8622C; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--cocoa); font-family: Inter, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    .brand { font-family: Fraunces, Georgia, serif; font-size: 2rem; letter-spacing: .04em; margin: 0 0 4px; }
+    .tagline { margin: 0 0 32px; color: var(--caramel); text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; }
+    .card { background: var(--cocoa); color: var(--cream); border-radius: 16px; padding: 36px 28px; }
+    .card .label { text-transform: uppercase; letter-spacing: .18em; font-size: .7rem; opacity: .75; margin: 0 0 8px; }
+    .card .balance { font-family: Fraunces, Georgia, serif; font-size: 2.6rem; margin: 0 0 24px; }
+    .card .code { display: inline-block; background: var(--cream); color: var(--cocoa); font-family: ui-monospace, monospace; font-size: 1.25rem; letter-spacing: .12em; padding: 10px 18px; border-radius: 8px; }
+    .qr { margin: 28px auto 0; width: 160px; height: 160px; border: 2px dashed var(--cream); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: .85rem; opacity: .85; padding: 12px; }
+    .details { margin-top: 28px; text-align: left; }
+    .details p { margin: 8px 0; }
+    .button { display: inline-block; margin-top: 28px; background: var(--caramel); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; }
+    .fineprint { margin-top: 24px; font-size: .85rem; opacity: .75; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="brand">Xtelle Secrets</p>
+    <p class="tagline">Lagos &middot; Skincare, kept secret &amp; shared</p>
+
+    <div class="card">
+      <p class="label">Gift card balance</p>
+      <p class="balance">{{ gift_card.balance | money }}</p>
+      <p class="label">Gift card code</p>
+      <p><span class="code">{{ gift_card.code }}</span></p>
+      <div class="qr">QR code placeholder &mdash; scan this gift card code at checkout</div>
+    </div>
+
+    <div class="details">
+      {%- if gift_card.recipient != blank -%}
+        <p><strong>For:</strong> {{ gift_card.recipient }}</p>
+      {%- endif -%}
+      {%- if gift_card.message != blank -%}
+        <p><strong>A note from the giver:</strong> {{ gift_card.message }}</p>
+      {%- endif -%}
+      {%- if gift_card.expires_on -%}
+        <p><strong>Expires:</strong> {{ gift_card.expires_on | date: "%B %d, %Y" }}</p>
+      {%- endif -%}
+      <p>Redeemable at checkout on the Xtelle Secrets online store. The remaining balance stays on this card until it is used up.</p>
+    </div>
+
+    <a class="button" href="{{ routes.all_products_collection_url }}">Shop now</a>
+
+    <p class="fineprint">Xtelle Secrets &middot; Lagos, Nigeria &middot; @xtelle_secrets &middot; +234 907 872 8561 &middot; Mon&ndash;Sat, 09:00&ndash;17:00</p>
+  </div>
+</body>
+</html>

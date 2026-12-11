@@ -1,0 +1,17 @@
+{% comment %}rating-summary.liquid — Expects `rating`, `count`, `breakdown` (hash of 5/4/3/2/1 counts). Renders average stars + bars; if no breakdown, shows the sample note.{% endcomment %}
+<div class="rating-summary">
+  {% render 'stars', rating: rating, count: count %}
+  <p class="rating-summary__average"><strong>{{ rating | default: 4.9 }}</strong> out of 5{% if count %} · {{ count }} reviews{% endif %}</p>
+  {%- if breakdown -%}
+    <div class="rating-bars">
+      {%- assign _total = breakdown['5'] | plus: breakdown['4'] | plus: breakdown['3'] | plus: breakdown['2'] | plus: breakdown['1'] -%}
+      {%- for star in (1..5) reversed -%}
+        {%- assign _n = breakdown[star] | default: 0 -%}
+        {%- assign _pct = 0 -%}{%- if _total > 0 -%}{%- assign _pct = _n | times: 100.0 | divided_by: _total | round -%}{%- endif -%}
+        <div class="rating-bar"><span class="rating-bar__label">{{ star }}★</span><span class="rating-bar__track"><span class="rating-bar__fill" style="width:{{ _pct }}%"></span></span><span class="rating-bar__count">{{ _n }}</span></div>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="sample-note">Sample rating breakdown — replace with real data</p>
+  {%- endif -%}
+</div>

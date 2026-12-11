@@ -1,8 +1,9 @@
 <div class="wrap">
+  {% render 'breadcrumb' %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | json }},"brand":{"@type":"Brand","name":"Xtelle Secrets"},"offers":{"@type":"Offer","priceCurrency":"NGN","price":{{ product.price | divided_by: 100.0 | json }},"availability":"https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"}}
   </script>
-  <div class="pdp">
+  <div class="pdp" data-product-handle="{{ product.handle }}">
     <div class="pdp__gallery">
       {%- if product.featured_media -%}
         <img id="pdp-main-image" src="{{ product.featured_media | image_url: width: 1200 }}" width="1200" height="1200" alt="{{ product.featured_media.alt | default: product.title }}">
@@ -39,28 +40,30 @@
         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
         {%- if product.variants.size > 1 -%}
           <p><strong>{{ product.options.first }} — choose your size</strong></p>
-          <div class="variant-pills" role="group" aria-label="{{ product.options.first }}">
-            {%- for variant in product.variants -%}
-              <button type="button" data-variant-id="{{ variant.id }}" class="{% if variant == product.selected_or_first_available_variant %}active{% endif %}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}{% if variant.price > 0 %} — {{ variant.price | money }}{% endif %}</button>
-            {%- endfor -%}
-          </div>
+          {% render 'variant-picker', product: product %}
           <script id="variant-data" type="application/json">{{ product.variants | json }}</script>
         {%- endif -%}
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px">
-          <label class="qty"><span class="visually-hidden">Quantity</span>
-            <button type="button" onclick="this.nextElementSibling.stepDown()">−</button>
-            <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
-            <button type="button" onclick="this.previousElementSibling.stepUp()">+</button>
-          </label>
+          {% render 'quantity-selector' %}
           <button id="add-to-cart-btn" type="submit" class="button button--primary" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
           <button type="button" class="button button--ghost" data-buy-now>Buy it now</button>
         </div>
       {%- endform -%}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center">
+        {% render 'wishlist-button', product: product %}
+        <a href="/pages/size-guide">Size guide</a>
+      </div>
+      <p class="muted small" style="margin-top:10px">{{ settings.delivery_estimate_text | default: 'Order today — delivery options and times are shown at checkout.' }}</p>
+      {% render 'share-buttons', product: product %}
       <h3>Why you&rsquo;ll love it</h3>
       <div>{{ product.description }}</div>
       <details class="accordion"><summary>How to use</summary><p>{{ product.metafields.custom.how_to_use.value | default: 'Apply as directed in your ritual. Consistency more than perfection — use daily and give your skin time.' }}</p></details>
       <details class="accordion"><summary>Ingredients</summary><p>{{ product.metafields.custom.ingredients.value | default: 'Full ingredient list to be added in Shopify admin (product metafield: custom.ingredients).' }}</p></details>
-      <details class="accordion"><summary>Delivery &amp; returns</summary><p>Lagos delivery and nationwide shipping options are shown at checkout. Free Lagos delivery on orders over {{ settings.free_shipping_threshold | money }}. Easy returns — message us within 7 days if anything arrives damaged or wrong.</p></details>
+      <details class="accordion"><summary>Delivery &amp; returns</summary><p>Worldwide delivery via DHL Express, doorstep delivery. Delivery options and times are shown at checkout. Free delivery on orders over {{ settings.free_shipping_threshold | money }}. Easy returns — message us within 7 days if anything arrives damaged or wrong.</p></details>
+      <h3>Questions &amp; answers</h3>
+      <p class="sample-note">Sample Q&amp;As — replace with real customer questions before launch.</p>
+      {% render 'accordion', title: 'Is this suitable for sensitive skin?', content: 'Sample answer: start with a patch test and use as directed in your ritual. If you are unsure, ask us on Instagram @xtelle_secrets.' %}
+      {% render 'accordion', title: 'How long does one bottle last?', content: 'Sample answer: it depends on how often you use it — a little goes a long way when applied to damp skin daily.' %}
       <p class="muted small" style="margin-top:14px">Part of the {{ product.tags | join: ', ' }} · {{ settings.location }} · {{ settings.hours }}</p>
     </div>
   </div>
@@ -77,11 +80,14 @@
   <section>
     <div class="section-head"><div><p class="eyebrow">Reviews</p><h2>What customers <em>say.</em></h2></div></div>
     <p class="sample-note"><strong>Sample reviews</strong> — replace with real reviews in Shopify admin or a reviews app. The reviews below are placeholders, not real customers.</p>
+    {% render 'rating-summary', rating: _rating, count: _count %}
     <div class="grid" style="margin-top:16px">
       <article class="review-card">{% render 'stars', rating: 5 %}<blockquote>“My skin has never felt this soft. The glow lasts all day.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Lagos</span></p></article>
       <article class="review-card">{% render 'stars', rating: 5 %}<blockquote>“A routine I can actually stick to — cleanse, oil, done.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Abuja</span></p></article>
       <article class="review-card">{% render 'stars', rating: 4 %}<blockquote>“Even tone, no greasy feeling. My everyday now.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Lagos</span></p></article>
     </div>
   </section>
+
+  {% render 'recently-viewed' %}
 </div>
 {% schema %}{"name": "Product", "settings": []}{% endschema %}

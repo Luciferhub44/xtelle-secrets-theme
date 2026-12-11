@@ -22,8 +22,15 @@
       </ul>
       <div style="max-width:420px;margin-left:auto">
         <div class="shipping-bar"><div class="shipping-bar__fill" style="width:{{ cart.total_price | divided_by: settings.free_shipping_threshold | times: 100 | at_most: 100 }}%"></div></div>
-        <p class="muted small">{% if cart.total_price >= settings.free_shipping_threshold %}You've unlocked free Lagos delivery!{% else %}You're {{ settings.free_shipping_threshold | minus: cart.total_price | money }} away from free Lagos delivery.{% endif %}</p>
+        <p class="muted small">{% if cart.total_price >= settings.free_shipping_threshold %}You've unlocked free delivery!{% else %}You're {{ settings.free_shipping_threshold | minus: cart.total_price | money }} away from free delivery.{% endif %}</p>
         {% render 'upsell', context: 'cart' %}
+        {%- if settings.gift_wrap_enabled -%}
+          <label style="display:block;margin:14px 0"><input type="checkbox" name="attributes[Gift wrap]" value="Yes"> {{ settings.gift_wrap_label | default: 'Add gift wrap' }}</label>
+          <p class="muted small">Gift wrap is set up in Shopify admin (settings.gift_wrap_enabled).</p>
+        {%- endif -%}
+        <label style="display:block;margin:14px 0">Add a note to your order
+          <textarea name="note" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font:inherit" placeholder="Anything we should know?">{{ cart.note }}</textarea>
+        </label>
         <p class="cart-total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></p>
         <p class="muted small">Delivery and taxes calculated at checkout.</p>
         <button type="submit" name="checkout" class="button button--primary button--block">Checkout →</button>

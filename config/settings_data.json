@@ -1,1 +1,56 @@
-{"current":"Default","presets":[{"content_for_index":[],"name":"Default","sections":{},"settings":{"announcement_rotate":true,"announcement_rotate_seconds":5,"announcement_text_1":"Free Lagos delivery on orders over ₦50,000","announcement_text_2":"Your skin. Your ritual. Your glow.","announcement_text_3":"New: Tone Refining Body Oil — Brightens. Evens. Refines.","body_font":"Inter","color_brown":"#3A2415","color_burnt":"#A8622C","color_caramel":"#B07A3A","color_cocoa":"#2B1D12","color_cream":"#F6EFE3","color_cream_dark":"#EFE3CE","color_gold":"#C9A227","color_ink":"#241A12","color_muted":"#6B5B4C","community_size":"23K","free_shipping_message":"You're {amount} away from free Lagos delivery","free_shipping_threshold":5000000,"happy_customers":"10,000+","heading_font":"Fraunces","hours":"Mon–Sat, 09:00–17:00","instagram_handle":"@xtelle_secrets","location":"Lagos, Nigeria","phone":"+2349078728561","trust_1":"Secure checkout","trust_2":"Lagos delivery","trust_3":"Authentic Xtelle products","trust_4":"Easy returns","years_in_business":"8"}}]}
+{
+  "current": "Default",
+  "presets": [
+    {
+      "content_for_index": [],
+      "name": "Default",
+      "sections": {},
+      "settings": {
+        "announcement_rotate": true,
+        "announcement_rotate_seconds": 5,
+        "announcement_text_1": "Worldwide delivery via DHL Express — doorstep delivery",
+        "announcement_text_2": "Your skin. Your ritual. Your glow.",
+        "announcement_text_3": "New: Tone Refining Body Oil — Brightens. Evens. Refines.",
+        "body_font": "Inter",
+        "color_brown": "#3A2415",
+        "color_burnt": "#A8622C",
+        "color_caramel": "#B07A3A",
+        "color_cocoa": "#2B1D12",
+        "color_cream": "#F6EFE3",
+        "color_cream_dark": "#EFE3CE",
+        "color_gold": "#C9A227",
+        "color_ink": "#241A12",
+        "color_muted": "#6B5B4C",
+        "community_size": "4,482",
+        "free_shipping_message": "You're {amount} away from free delivery",
+        "free_shipping_threshold": 5000000,
+        "happy_customers": "10,000+",
+        "heading_font": "Fraunces",
+        "hours": "Mon–Sat, 09:00–17:00",
+        "instagram_handle": "@xtelle_secrets",
+        "location": "Lagos, Nigeria",
+        "phone": "+2349078728561",
+        "trust_1": "Secure checkout",
+        "trust_2": "Worldwide delivery (DHL Express)",
+        "trust_3": "Authentic Xtelle products",
+        "trust_4": "Easy returns",
+        "years_in_business": "8",
+        "heading_scale": 100,
+        "button_style": "pill",
+        "countdown_date": "",
+        "countdown_enabled": false,
+        "popup_enabled": false,
+        "popup_heading": "Join the Glow Club",
+        "popup_text": "Skincare tips, new rituals and early access — straight to your inbox.",
+        "gift_wrap_enabled": false,
+        "gift_wrap_label": "Add gift wrap",
+        "glow_club_enabled": true,
+        "glow_club_heading": "Join the Glow Club",
+        "instagram_url": "https://instagram.com/xtelle_secrets/",
+        "tiktok_url": "",
+        "show_payment_icons": true,
+        "delivery_estimate_text": "Order today — delivery options and times are shown at checkout."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{% comment %}countdown.liquid — Expects `target_date` (ISO date string). Renders a data-countdown container; JS fills the spans.{% endcomment %}
+<div class="countdown" data-countdown="{{ target_date }}" role="timer" aria-label="Countdown">
+  <span class="countdown__unit"><strong data-countdown-days>0</strong><small>days</small></span>
+  <span class="countdown__unit"><strong data-countdown-hours>0</strong><small>hours</small></span>
+  <span class="countdown__unit"><strong data-countdown-mins>0</strong><small>mins</small></span>
+  <span class="countdown__unit"><strong data-countdown-secs>0</strong><small>secs</small></span>
+</div>

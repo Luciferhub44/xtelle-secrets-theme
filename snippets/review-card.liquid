@@ -1,0 +1,7 @@
+{% comment %}review-card.liquid — Expects `rating`, `quote`, `name`, `detail`. Renders stars + blockquote + SAMPLE label when `sample` is true.{% endcomment %}
+<article class="review-card">
+  {% render 'stars', rating: rating %}
+  <blockquote>{{ quote }}</blockquote>
+  <p><strong>{{ name }}</strong>{% if detail %}<br><span class="muted small">{{ detail }}</span>{% endif %}</p>
+  {%- if sample -%}<p class="sample-note">SAMPLE — replace with a real review before launch.</p>{%- endif -%}
+</article>

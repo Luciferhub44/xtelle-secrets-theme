@@ -1,0 +1,18 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <p>{{ section.settings.text }}</p>
+  {% render 'countdown', target_date: section.settings.target_date %}
+  {%- if section.settings.button_text != blank -%}
+    <p style="margin-top: 16px;"><a class="button button--primary" href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a></p>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{"name": "Announcement countdown", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Coming soon"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "The next ritual drop."},
+  {"type": "textarea", "id": "text", "label": "Text", "default": "Something new is on its way. Join the Glow Club so you do not miss it."},
+  {"type": "text", "id": "target_date", "label": "Countdown target date (e.g. 2026-12-20T09:00:00)", "default": "2026-12-20T09:00:00"},
+  {"type": "text", "id": "button_text", "label": "Button text", "default": "Shop the collection"},
+  {"type": "url", "id": "button_link", "label": "Button link", "default": "/collections/all"}
+], "presets": [{"name": "Announcement countdown"}]}
+{% endschema %}

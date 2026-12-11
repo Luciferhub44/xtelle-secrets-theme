@@ -1,0 +1,10 @@
+{% comment %}share-buttons.liquid — Expects `product` or `article`. Share links to X/Facebook/Pinterest using request.origin + url, plus a copy-link button.{% endcomment %}
+{%- assign _share_url = request.origin | append: product.url | default: request.origin | append: article.url -%}
+{%- assign _share_title = product.title | default: article.title -%}
+<div class="share-buttons">
+  <span class="muted small">Share:</span>
+  <a href="https://twitter.com/intent/tweet?text={{ _share_title | url_encode }}&amp;url={{ _share_url | url_encode }}" target="_blank" rel="noopener">X</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ _share_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://pinterest.com/pin/create/button/?url={{ _share_url | url_encode }}&amp;description={{ _share_title | url_encode }}" target="_blank" rel="noopener">Pinterest</a>
+  <button type="button" class="link-btn" data-copy-link="{{ _share_url }}">Copy link</button>
+</div>

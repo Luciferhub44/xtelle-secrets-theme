@@ -1,0 +1,35 @@
+/* Xtelle Secrets — theme-product.css. Product-page styles duplicated from theme.css (theme.css remains the base; these rules are here so product styles can be styled independently). */
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:32px 0}
+.pdp__gallery img{border-radius:20px;width:100%}
+.pdp__thumbs{display:flex;gap:10px;margin-top:10px}
+.pdp__thumbs img{width:84px;height:84px;object-fit:cover;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.pdp__thumbs img.active{border-color:var(--burnt)}
+.variant-pills{display:flex;gap:10px;flex-wrap:wrap}
+.variant-pills button,.variant-pills label{padding:10px 16px;border-radius:999px;border:1px solid var(--cocoa);background:#fff;cursor:pointer;font-weight:700}
+.variant-pills button.active,.variant-pills input:checked+span{background:var(--cocoa);color:var(--cream)}
+.qty{display:inline-flex;gap:0;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.qty button{width:40px;height:44px;border:0;background:none;cursor:pointer;font-size:1.2rem}
+.qty input{width:44px;text-align:center;border:0;font:inherit}
+.breadcrumb{font-size:.9rem;color:var(--muted);padding:16px 0 0}
+.breadcrumb a{color:var(--burnt);text-decoration:none}
+.share-buttons{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.share-buttons a{font-weight:700;text-decoration:none}
+.wishlist-button[aria-pressed="true"],.wishlist-button.is-active{background:var(--burnt);color:#fff;border-color:var(--burnt)}
+.rating-bars{margin-top:10px}
+.rating-bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.88rem}
+.rating-bar__track{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.rating-bar__fill{display:block;height:100%;background:var(--gold)}
+.quick-view{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.quick-view[hidden]{display:none}
+.quick-view__overlay{position:absolute;inset:0;background:rgba(43,29,18,.6)}
+.quick-view__panel{position:relative;background:var(--cream);border-radius:20px;max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px;max-height:90vh;overflow:auto}
+.quick-view__close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.8rem;cursor:pointer}
+.quick-view__media img{border-radius:14px;width:100%}
+.countdown{display:flex;gap:12px;flex-wrap:wrap}
+.countdown__unit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center;min-width:64px}
+.countdown__unit strong{font-family:Fraunces,serif;font-size:1.5rem;display:block}
+.countdown__unit small{color:var(--muted)}
+.recently-viewed__grid .card__media{aspect-ratio:4/5}
+.size-guide table{width:100%;border-collapse:collapse;background:#fff}
+.size-guide th,.size-guide td{border:1px solid var(--line);padding:10px;text-align:left}
+@media(max-width:860px){.pdp{grid-template-columns:1fr}.quick-view__panel{grid-template-columns:1fr}}

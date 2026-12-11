@@ -1,0 +1,89 @@
+<div class="wrap" style="padding:48px 0">
+  {%- if customer == nil -%}
+    <p class="eyebrow">My account</p>
+    <h1>Please sign in</h1>
+    <p>You need to be signed in to view your account.</p>
+    <p><a class="button" href="/account/login">Sign in</a></p>
+  {%- elsif template.name == 'customers.order' -%}
+    <p class="eyebrow">My account</p>
+    <h1>Order {{ order.name }}</h1>
+    <p class="muted">Placed {{ order.created_at | date: "%B %d, %Y" }} &middot; {{ order.fulfillment_status_label }} &middot; {{ order.financial_status_label }}</p>
+    <table class="account-table">
+      <thead>
+        <tr><th>Product</th><th>Quantity</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr>
+            <td>{{ line_item.title }}{% if line_item.variant_title != blank %} &mdash; {{ line_item.variant_title }}{% endif %}</td>
+            <td>{{ line_item.quantity }}</td>
+            <td>{{ line_item.line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <div style="max-width:320px;margin-left:auto;margin-top:20px">
+      <p>Subtotal: {{ order.subtotal_price | money }}</p>
+      <p>Shipping: {{ order.shipping_price | money }}</p>
+      <p>Taxes: {{ order.tax_price | money }}</p>
+      <p><strong>Total: {{ order.total_price | money }}</strong></p>
+    </div>
+    {%- if order.shipping_address -%}
+      <h2>Shipping address</h2>
+      <p>{{ order.shipping_address | format_address }}</p>
+    {%- endif -%}
+    <p style="margin-top:24px"><a href="/account">&larr; Back to my account</a></p>
+  {%- elsif template.name == 'customers.addresses' -%}
+    <p class="eyebrow">My account</p>
+    <h1>My addresses</h1>
+    {%- if customer.addresses.size > 0 -%}
+      <div class="grid grid--3">
+        {%- for address in customer.addresses -%}
+          <div class="notice">
+            <p><strong>{{ address.first_name }} {{ address.last_name }}</strong></p>
+            <p>{{ address | format_address }}</p>
+            {%- if address == customer.default_address -%}<p class="muted">Default address</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p>You have no saved addresses yet.</p>
+    {%- endif -%}
+    <p class="muted">To add or edit an address, please manage your addresses in the Shopify admin — or contact us and we will help. Xtelle Secrets, Lagos &middot; +234 907 872 8561 &middot; Mon&ndash;Sat, 09:00&ndash;17:00.</p>
+    <p style="margin-top:24px"><a href="/account">&larr; Back to my account</a></p>
+  {%- else -%}
+    <p class="eyebrow">My account</p>
+    <h1>Hello, {{ customer.first_name }}</h1>
+    <p class="muted">{{ customer.email }}</p>
+    <p>
+      <a href="/account/addresses">My addresses</a>
+      &nbsp;&middot;&nbsp;
+      <a href="/account/logout">Log out</a>
+    </p>
+    <h2>Order history</h2>
+    {%- paginate customer.orders by 10 -%}
+      {%- if customer.orders.size > 0 -%}
+        <table class="account-table">
+          <thead>
+            <tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            {%- for order in customer.orders -%}
+              <tr>
+                <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                <td>{{ order.created_at | date: "%B %d, %Y" }}</td>
+                <td>{{ order.financial_status_label }}</td>
+                <td>{{ order.total_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        {%- if paginate.pages > 1 -%}<p style="margin-top:20px">{{ paginate | default_pagination }}</p>{%- endif -%}
+      {%- else -%}
+        <p>You have not placed any orders yet.</p>
+        <p><a class="button" href="{{ routes.all_products_collection_url }}">Shop the collection</a></p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+{% schema %}{"name": "Account", "settings": []}{% endschema %}

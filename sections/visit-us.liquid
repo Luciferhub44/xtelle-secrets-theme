@@ -1,0 +1,34 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="split">
+    <div>
+      <p>{{ section.settings.text }}</p>
+      <p><strong>Address:</strong> {{ section.settings.address }}</p>
+      <p><strong>Hours:</strong> {{ section.settings.hours }}</p>
+      <p><strong>Phone:</strong> <a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noopener">@xtelle_secrets</a></p>
+      <p><a class="button button--primary" href="{{ routes.all_products_collection_url }}">Shop online</a></p>
+    </div>
+    <div class="photo">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.image_alt }}
+      {%- else -%}
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" alt="Visit Xtelle Secrets in Lagos — placeholder image, replace with a real Xtelle photo in the theme editor">
+      {%- endif -%}
+      <p class="muted small" style="margin-top: 12px;">{{ section.settings.map_note }}</p>
+    </div>
+  </div>
+</div></section>
+{% schema %}
+{"name": "Visit us", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Visit us"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Come and say hello in Lagos."},
+  {"type": "textarea", "id": "text", "label": "Text", "default": "Visit the Xtelle Secrets store in Lagos — meet the team, try the rituals, and find the glow that fits your skin."},
+  {"type": "text", "id": "address", "label": "Address", "default": "Lagos, Nigeria — full address to be added in the theme editor"},
+  {"type": "text", "id": "hours", "label": "Hours", "default": "Mon–Sat 09:00–17:00"},
+  {"type": "text", "id": "phone", "label": "Phone", "default": "+2349078728561"},
+  {"type": "image_picker", "id": "image", "label": "Store image (optional)"},
+  {"type": "text", "id": "image_alt", "label": "Image alt text", "default": "Xtelle Secrets store in Lagos"},
+  {"type": "textarea", "id": "map_note", "label": "Map note", "default": "Add your map embed in the theme editor (Visit us section) — no map is shown until the store address and embed are added."}
+], "presets": [{"name": "Visit us"}]}
+{% endschema %}

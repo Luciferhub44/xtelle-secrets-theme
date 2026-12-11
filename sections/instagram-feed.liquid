@@ -1,0 +1,29 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div><a class="button button--ghost button--small" href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noopener">@xtelle_secrets</a></div>
+  <div class="grid grid--4" style="margin-top: 20px;">
+    {%- for block in section.blocks -%}
+      <a class="card" href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noopener" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <div class="card__media">{{ block.settings.image | image_url: width: 800 | image_tag: alt: block.settings.alt }}</div>
+        {%- else -%}
+          <div class="card__media"><img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80" width="800" height="800" alt="Xtelle Secrets on Instagram — placeholder image, connect real photos in the theme editor" loading="lazy"></div>
+        {%- endif -%}
+        <p class="small muted">{{ block.settings.caption | default: '@xtelle_secrets' }}</p>
+      </a>
+    {%- endfor -%}
+  </div>
+  <p class="muted small" style="margin-top: 16px;">{{ section.settings.note }}</p>
+</div></section>
+{% schema %}
+{"name": "Instagram feed", "max_blocks": 6, "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Follow along"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "On Instagram."},
+  {"type": "textarea", "id": "note", "label": "Note", "default": "Placeholder tiles for now — connect your real Instagram photos in the theme editor (Instagram feed blocks → Image). Follow @xtelle_secrets for rituals, glow tips and new drops."}
+], "blocks": [{"type": "tile", "name": "Instagram tile", "settings": [
+  {"type": "image_picker", "id": "image", "label": "Photo (replace the placeholder with a real Instagram photo)"},
+  {"type": "text", "id": "alt", "label": "Alt text", "default": "Xtelle Secrets on Instagram"},
+  {"type": "text", "id": "caption", "label": "Caption", "default": "@xtelle_secrets"}
+]}], "presets": [{"name": "Instagram feed", "blocks": [
+  {"type": "tile"}, {"type": "tile"}, {"type": "tile"}, {"type": "tile"}, {"type": "tile"}, {"type": "tile"}
+]}]}
+{% endschema %}

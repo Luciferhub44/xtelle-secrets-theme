@@ -1,0 +1,4 @@
+{% comment %}pagination.liquid — Expects `paginate`. Renders default_pagination.{% endcomment %}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="Pagination" style="margin-top:24px;text-align:center">{{ paginate | default_pagination }}</nav>
+{%- endif -%}

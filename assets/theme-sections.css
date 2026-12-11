@@ -1,0 +1,23 @@
+/* Xtelle Secrets — theme-sections.css. Section-level styles duplicated from theme.css (theme.css remains the base; these rules are here so sections can be styled independently). */
+.marquee{overflow:hidden;white-space:nowrap;background:var(--cocoa);color:var(--cream);padding:10px 0}
+.marquee__track{display:inline-block;animation:marquee 28s linear infinite}
+.marquee__track span{padding:0 24px;font-weight:700}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.instagram-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.instagram-grid a{display:block;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.instagram-grid img{width:100%;height:100%;object-fit:cover}
+.comparison-table{width:100%;border-collapse:collapse;background:#fff}
+.comparison-table th,.comparison-table td{border:1px solid var(--line);padding:12px;text-align:left}
+.comparison-table th{background:var(--cream2)}
+.testimonials{position:relative}
+.testimonial-slide{display:none}
+.testimonial-slide.active{display:block}
+.testimonials__nav{display:flex;gap:10px;margin-top:14px}
+.lookbook{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lookbook figure{margin:0}
+.lookbook img{border-radius:16px;width:100%}
+.glow-club{background:var(--brown);color:var(--cream);border-radius:24px;padding:36px;text-align:center}
+.glow-club h2{color:var(--cream)}
+.gift-guide-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gift-guide-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+@media(max-width:860px){.instagram-grid,.lookbook,.gift-guide-cards{grid-template-columns:1fr 1fr}}

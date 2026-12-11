@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop the collection — Xtelle Secrets (static preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets.css">
+</head>
+<body>
+<div class="preview-banner">STATIC PREVIEW — not the Shopify theme. This page mocks the Xtelle Secrets Shopify theme for review.</div>
+<div class="announcement" id="ann">Worldwide delivery via DHL Express — doorstep delivery</div>
+<header><div class="wrap header-inner">
+  <a class="wordmark" href="index.html">XTELLE <span>Secrets</span></a>
+  <nav><a href="shop.html">Shop</a><a href="rituals.html">Rituals</a><a href="index.html#story">Our Story</a><a href="index.html#faq">Contact &amp; FAQ</a></nav>
+  <div class="header-actions"><button class="btn ghost small" id="search-btn" type="button">Search</button><button class="btn small" style="background:var(--cocoa)" onclick="openDrawer()">Bag (<span id="bag-count">0</span>)</button></div>
+</div></header>
+<main>
+
+<div class="marquee" aria-hidden="true"><span>Your skin. Your ritual. Your glow. &nbsp;•&nbsp; Worldwide delivery via DHL Express — doorstep delivery &nbsp;•&nbsp; Secure checkout powered by Shopify &nbsp;•&nbsp; Your skin. Your ritual. Your glow. &nbsp;•&nbsp; Worldwide delivery via DHL Express — doorstep delivery &nbsp;•&nbsp; Secure checkout powered by Shopify &nbsp;•&nbsp;</span></div>
+<div class="wrap">
+  <p class="breadcrumb"><a href="index.html">Home</a> / Shop</p>
+  <section style="padding-top:12px">
+  <p class="eyebrow">Shop your next secret, Queens</p>
+  <h1 style="font-size:clamp(2rem,5vw,3.2rem)">THE LUMINOUS COLLECTION</h1>
+  <p style="font-size:1.15rem">Reveal. Restore. Radiate. <em>Naturally.</em></p>
+  <p class="muted">Only two products have verified prices: XS Skin Glow Oil (₦20,000 / 200ml, ₦10,500 / 100ml) and Eye Revive Mask (₦15,000). Every other product shows “Price on enquiry” — prices are set in Shopify admin, none invented.</p>
+  <p class="note">Demo product pages: every card links to the demo product page for XS Skin Glow Oil — in the live store each product has its own page.</p>
+  <div class="filter-toolbar">
+    <button class="pill active" type="button" data-filter="All">All</button>
+    <button class="pill" type="button" data-filter="Face">Face</button>
+    <button class="pill" type="button" data-filter="Body">Body</button>
+    <button class="pill" type="button" data-filter="Scrubs">Scrubs</button>
+    <button class="pill" type="button" data-filter="Glow Oils">Glow Oils</button>
+    <button class="pill" type="button" data-filter="Eye Care">Eye Care</button>
+    <input type="search" id="shop-search" placeholder="Search products by name…" aria-label="Search products">
+    <select id="sort-select" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+      <option value="name">Name: A–Z</option>
+    </select>
+  </div>
+  <p class="muted"><strong id="product-count">27 products</strong></p>
+  <div class="grid" id="shop-grid">
+<article class="card" data-category="Glow Oils" data-name="XS Skin Glow Oil" data-price="20000">
+<div class="tile"><span class="badge">Bestseller</span>XS</div>
+<h3><a href="product.html">XS Skin Glow Oil</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Deeply nourishes, hydrates and repairs</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price">₦20,000</p>
+<button class="btn" type="button" data-add-to-bag data-id="xs-skin-glow-oil" data-name="XS Skin Glow Oil" data-size="200ml" data-price="20000">Quick add</button></article>
+<article class="card" data-category="Eye Care" data-name="Eye Revive Mask" data-price="15000">
+<div class="tile"><span class="badge">New</span>ER</div>
+<h3><a href="product.html">Eye Revive Mask</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Reusable cooling eye mask</p>
+<p class="muted small">Colours: Lavender, Pink, Blue, Silver</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price">₦15,000</p>
+<button class="btn" type="button" data-add-to-bag data-id="eye-revive-mask" data-name="Eye Revive Mask" data-size="Lavender" data-price="15000">Quick add</button></article>
+<article class="card" data-category="Scrubs" data-name="XS Coffee Scrub" data-price="">
+<div class="tile"><span class="badge">Packaging upgrade</span>XC</div>
+<h3><a href="product.html">XS Coffee Scrub</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Exfoliates dull skin</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Glow Oils" data-name="Tone Refining Body Oil" data-price="">
+<div class="tile"><span class="badge">Rebrand — formerly Whitening Body Oil</span>TR</div>
+<h3><a href="product.html">Tone Refining Body Oil</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Brightens. Evens. Refines.</p>
+<p class="muted small">Ritual: Tone Refining Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="Goat Milk Cleansing Bar" data-price="">
+<div class="tile"><span class="badge">Gentle formula</span>GM</div>
+<h3><a href="product.html">Goat Milk Cleansing Bar</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Gentle daily cleansing</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="XS Skin Glow Herbal Soap" data-price="">
+<div class="tile">XS</div>
+<h3><a href="product.html">XS Skin Glow Herbal Soap</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Herbal daily cleanse</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="GENIE Soap" data-price="">
+<div class="tile">GS</div>
+<h3><a href="product.html">GENIE Soap</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Everyday cleansing bar</p>
+<p class="muted small">Ritual: Skin Confidence Duo</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Rosewater" data-price="">
+<div class="tile">XR</div>
+<h3><a href="product.html">XS Rosewater</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Refreshes and tones the skin</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Whitening Face Toner" data-price="">
+<div class="tile">XW</div>
+<h3><a href="product.html">XS Whitening Face Toner</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Brightens the look of skin</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Herbal Exfoliating Face Wash" data-price="">
+<div class="tile">XH</div>
+<h3><a href="product.html">XS Herbal Exfoliating Face Wash</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Gently exfoliates as it cleanses</p>
+<p class="muted small">Ritual: Clear Skin Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="XS Stretchmark Vanishing Oil" data-price="">
+<div class="tile">XS</div>
+<h3><a href="product.html">XS Stretchmark Vanishing Oil</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Nourishes skin and supports its look and feel</p>
+<p class="muted small">Ritual: Skin Confidence Duo</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="Stretch Mark Soap" data-price="">
+<div class="tile">SM</div>
+<h3><a href="product.html">Stretch Mark Soap</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">This isn&rsquo;t just a soap, it&rsquo;s a moment of care&hellip; gently melts away to reveal skin that feels softer, smoother and more confident.</p>
+<p class="muted small">Ritual: Skin Confidence Duo</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+
+<article class="card" data-category="Scrubs" data-name="Tomato Lightening Scrub" data-price="">
+<div class="tile">TL</div>
+<h3><a href="product.html">Tomato Lightening Scrub</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Exfoliates for a brighter-looking glow</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Scrubs" data-name="Turmeric Glow Scrub" data-price="">
+<div class="tile">TG</div>
+<h3><a href="product.html">Turmeric Glow Scrub</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Exfoliates for a warm, radiant glow</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="Vitamin C Face Serum" data-price="">
+<div class="tile">VC</div>
+<h3><a href="product.html">Vitamin C Face Serum</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Brightens the look of skin</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="XS Whitening Lotion" data-price="">
+<div class="tile">XW</div>
+<h3><a href="product.html">XS Whitening Lotion</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Brightens and evens the look of skin tone</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="XS Caramel Glow Lotion" data-price="">
+<div class="tile"><span class="badge">For dark / brown skin</span>XC</div>
+<h3><a href="product.html">XS Caramel Glow Lotion</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Made for dark and brown skin</p>
+<p class="muted small">Ritual: Caramel Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="Orange Soap Bar" data-price="">
+<div class="tile">OS</div>
+<h3><a href="product.html">Orange Soap Bar</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Refreshing everyday cleanse</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="Whitening Face Cream" data-price="">
+<div class="tile">WF</div>
+<h3><a href="product.html">Whitening Face Cream</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Brightens the look of skin</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Lip Scrub" data-price="">
+<div class="tile">XL</div>
+<h3><a href="product.html">XS Lip Scrub</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Gently exfoliates the lips</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Scrubs" data-name="XS Goat Milk Scrub &amp; Cleanse" data-price="">
+<div class="tile">XG</div>
+<h3><a href="product.html">XS Goat Milk Scrub &amp; Cleanse</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Exfoliates and cleanses in one step</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Acne Cleanser" data-price="">
+<div class="tile">XA</div>
+<h3><a href="product.html">XS Acne Cleanser</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Cleanses skin prone to breakouts</p>
+<p class="muted small">Ritual: Clear Skin Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="Caramel Silk Creme" data-price="">
+<div class="tile">CS</div>
+<h3><a href="product.html">Caramel Silk Creme</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Rich, silky moisture</p>
+<p class="muted small">Ritual: Caramel Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Body" data-name="XTELLE SOAPMILK" data-price="">
+<div class="tile">XS</div>
+<h3><a href="product.html">XTELLE SOAPMILK</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Creamy, milky cleanse</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Acne Mask" data-price="">
+<div class="tile">XA</div>
+<h3><a href="product.html">XS Acne Mask</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Weekly care for breakout-prone skin</p>
+<p class="muted small">Ritual: Clear Skin Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="Radiant Face Cream" data-price="">
+<div class="tile">RF</div>
+<h3><a href="product.html">Radiant Face Cream</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Moisturises for a radiant-looking finish</p>
+<p class="muted small">Ritual: Glow Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+<article class="card" data-category="Face" data-name="XS Whitening Herbal Paste" data-price="">
+<div class="tile">XW</div>
+<h3><a href="product.html">XS Whitening Herbal Paste</a></h3>
+<p class="stars">★★★★★</p>
+<p class="muted small">Herbal brightening care</p>
+<p class="muted small">Ritual: Even Tone Ritual</p>
+<p class="price enquiry">Price on enquiry</p>
+<a class="btn ghost" href="product.html">View</a></article>
+  </div>
+  <div class="empty-state" id="empty-state"><h3>No products match your search.</h3><p class="muted">Try a different name, or clear the search to see all 27 products.</p></div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap footer-grid">
+  <div><p class="wordmark" style="color:var(--cream)">XTELLE <span>Secrets</span></p><p>Your skin. Your ritual. Your glow.</p><p>Ageless Skincare &mdash; curated by Esther. Shop your next secret, Queens. Your glow is a promise we keep.</p><p>Every box says “YOUR GLOW HAS ARRIVED”.</p></div>
+  <div><h3>Shop</h3><p><a href="shop.html">All products</a></p><p><a href="rituals.html">Rituals</a></p><p><a href="product.html">XS Skin Glow Oil</a></p></div>
+  <div><h3>Visit us</h3><p>Lagos, Nigeria</p><p>Mon–Sat, 09:00–17:00</p><p><a href="tel:+2349078728561">+234 907 872 8561</a></p><p><a href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noreferrer">@xtelle_secrets ↗</a></p></div>
+  <div><h3>Good to know</h3><p>Healthy skin takes care, not punishment.</p><p>Secure checkout powered by Shopify.</p></div>
+</div><div class="wrap footer-preview">© 2026 Xtelle Secrets, Lagos. xtellesecrets.ng · Preview pages: <a href="index.html">Home</a> · <a href="shop.html">Shop</a> · <a href="product.html">Product</a> · <a href="rituals.html">Rituals</a></div></footer>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeDrawer()"><aside>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="drawer-title">Your bag (0)</h2><button onclick="closeDrawer()" aria-label="Close bag">✕</button></div>
+  <p class="muted small" id="ship-msg">You're ₦50,000 away from free delivery</p>
+  <div class="bar"><i id="ship-bar"></i></div>
+  <div id="cart-items" style="margin-top:16px"><p class="muted">Your bag is empty. Add the XS Skin Glow Oil to try the demo cart.</p></div>
+  <h3>Frequently bought together</h3>
+  <p><a href="product.html">XS Coffee Scrub</a> — Price on enquiry</p>
+  <p><a href="product.html">Goat Milk Cleansing Bar</a> — Price on enquiry</p>
+  <p style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="cart-subtotal">₦0</strong></p>
+  <button class="btn" style="width:100%" type="button" onclick="checkoutDemo()">Checkout →</button>
+  <p style="text-align:center"><button onclick="closeDrawer()" style="background:none;border:0;color:var(--burnt);text-decoration:underline;cursor:pointer">Continue shopping</button></p>
+</aside></div>
+<script src="assets.js"></script>
+</body>
+</html>

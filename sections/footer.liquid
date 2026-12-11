@@ -2,7 +2,9 @@
   <div>
     <p class="wordmark light">XTELLE <span>Secrets</span></p>
     <p>Your skin. Your ritual. Your glow.</p>
+    <p>Ageless Skincare — curated by Esther. Shop your next secret, Queens. Your glow is a promise we keep.</p>
     <p>Discover your best skin with Xtelle Secrets. Real skincare tips and beauty secrets for everyone!</p>
+    <p>A signature glow ritual, in every box.</p>
     <p>Every box says “YOUR GLOW HAS ARRIVED” — inside the lid: “You didn’t just buy skincare. You chose to show up for yourself.”</p>
   </div>
   <div><h3>Shop</h3>
@@ -16,11 +18,13 @@
     <p>{{ settings.hours }}</p>
     <p><a href="tel:+2349078728561">{{ settings.phone }}</a></p>
     <p><a href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noreferrer">{{ settings.instagram_handle }} ↗</a></p>
+    {% render 'social-icons' %}
   </div>
   <div><h3>Good to know</h3>
     <p>Healthy skin takes care, not punishment.</p>
-    <p>Only XS Skin Glow Oil has a published price (₦20,000 / 200ml, ₦10,500 / 100ml). Other products are priced in Shopify admin.</p>
+    <p>Only two products have published prices: XS Skin Glow Oil (₦20,000 / 200ml, ₦10,500 / 100ml) and Eye Revive Mask (₦15,000). Other products are priced in Shopify admin.</p>
   </div>
 </div>
-<div class="wrap footer-bottom"><span>© {{ 'now' | date: '%Y' }} Xtelle Secrets, Lagos. xtellesecrets.com</span><span>Secure checkout powered by Shopify.</span></div></footer>
+<div class="wrap footer-bottom"><span>© {{ 'now' | date: '%Y' }} Xtelle Secrets, Lagos. xtellesecrets.ng</span><span>Secure checkout powered by Shopify.</span></div>
+<div class="wrap" style="padding-bottom:18px">{% render 'payment-icons' %}</div></footer>
 {% schema %}{"name": "Footer", "settings": []}{% endschema %}

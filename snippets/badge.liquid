@@ -1,0 +1,5 @@
+{% comment %}badge.liquid — Expects `product`. Renders Bestseller/New/Back in stock/Sale badge, like product-card.{% endcomment %}
+{%- if product.compare_at_price > product.price -%}<span class="badge badge--sale">Sale</span>
+{%- elsif product.tags contains 'Bestseller' -%}<span class="badge">Bestseller</span>
+{%- elsif product.tags contains 'New' -%}<span class="badge">New</span>
+{%- elsif product.tags contains 'Back in stock' -%}<span class="badge">Back in stock</span>{%- endif -%}

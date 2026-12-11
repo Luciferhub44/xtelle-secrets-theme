@@ -1,0 +1,11 @@
+{% comment %}form-errors.liquid — Renders form.errors if present. Expects the form object in scope as `form`.{% endcomment %}
+{%- if form.errors -%}
+  <div class="form-errors notice" role="alert">
+    <p><strong>Please fix the following:</strong></p>
+    <ul>
+      {%- for field in form.errors -%}
+        <li>{{ field | capitalize }}: {{ form.errors.messages[field] }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

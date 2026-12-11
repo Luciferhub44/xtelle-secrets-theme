@@ -1,0 +1,39 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  {%- paginate blog.articles by 9 -%}
+    {%- if blog.articles.size > 0 -%}
+      <div class="grid">
+        {%- for article in blog.articles -%}
+          <article class="card">
+            <a href="{{ article.url }}">
+              {%- if article.image -%}
+                <div class="card__media">{{ article.image | image_url: width: 800 | image_tag: alt: article.title }}</div>
+              {%- else -%}
+                <div class="card__media"><span class="monogram">XS</span></div>
+              {%- endif -%}
+              <h3>{{ article.title }}</h3>
+            </a>
+            <p class="muted small">{{ article.published_at | date: '%d %B %Y' }}{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+            <p class="muted">{{ article.excerpt_or_content | strip_html | truncatewords: 25 }}</p>
+            <a class="button button--ghost button--small" href="{{ article.url }}">Read more</a>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav style="margin-top: 24px; display: flex; gap: 10px; justify-content: center;">
+          {%- if paginate.previous -%}<a class="button button--ghost button--small" href="{{ paginate.previous.url }}">← Newer</a>{%- endif -%}
+          <span class="muted small">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="button button--ghost button--small" href="{{ paginate.next.url }}">Older →</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="notice">No posts yet — write your first post in Shopify admin (Online Store → Blog posts) and it will appear here.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div></section>
+{% schema %}
+{"name": "Blog list", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Journal"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Notes on skin, rituals and glow."}
+], "presets": [{"name": "Blog list"}]}
+{% endschema %}

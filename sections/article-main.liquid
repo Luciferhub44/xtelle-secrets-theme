@@ -1,0 +1,15 @@
+<article><div class="wrap">
+  <p><a href="{{ blog.url }}">← Back to {{ blog.title | default: 'the blog' }}</a></p>
+  <p class="eyebrow">{{ blog.title | default: 'Xtelle Secrets Journal' }}</p>
+  <h1>{{ article.title }}</h1>
+  <p class="muted small">{{ article.published_at | date: '%d %B %Y' }}{% if article.author != blank %} · by {{ article.author }}{% endif %}</p>
+  {%- if article.image -%}
+    <div class="photo" style="margin: 20px 0;">{{ article.image | image_url: width: 1600 | image_tag: alt: article.title }}</div>
+  {%- endif -%}
+  <div>{{ article.content }}</div>
+  {% render 'share-buttons' %}
+  <p style="margin-top: 24px;"><a class="button button--ghost" href="{{ blog.url }}">← Back to blog</a></p>
+</div></article>
+{% schema %}
+{"name": "Article", "settings": []}
+{% endschema %}

@@ -1,1 +1,159 @@
-{"accessibility":{"close":"Close","search":"Search","skip_to_text":"Skip to content"},"general":{"cart":{"checkout":"Checkout","continue_shopping":"Continue shopping","empty":"Your bag is empty.","free_shipping":"You're {amount} away from free Lagos delivery","free_shipping_reached":"You've unlocked free Lagos delivery!","quantity":"Quantity","remove":"Remove","subtotal":"Subtotal","title":"Your bag","view_cart":"View bag"},"search":{"no_results":"No results found.","placeholder":"Search skincare…","search":"Search"}},"products":{"product":{"add_to_cart":"Add to bag","benefits":"Why you'll love it","buy_it_now":"Buy it now","complete_the_ritual":"Complete the Ritual","delivery_returns":"Delivery & returns","frequently_bought":"Frequently bought together","how_to_use":"How to use","ingredients":"Ingredients","pairs_well_with":"Pairs well with","price_on_enquiry":"Price on WhatsApp","quantity":"Quantity","reviews":"reviews","sample_reviews_note":"Sample reviews — replace with real reviews in Shopify admin.","sold_out":"Sold out","you_may_also_like":"You may also like"}}}
+{
+  "accessibility": {
+    "close": "Close",
+    "search": "Search",
+    "skip_to_text": "Skip to content"
+  },
+  "general": {
+    "cart": {
+      "checkout": "Checkout",
+      "continue_shopping": "Continue shopping",
+      "empty": "Your bag is empty.",
+      "free_shipping": "You're {amount} away from free delivery",
+      "free_shipping_reached": "You've unlocked free delivery!",
+      "quantity": "Quantity",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "title": "Your bag",
+      "view_cart": "View bag"
+    },
+    "search": {
+      "no_results": "No results found.",
+      "placeholder": "Search skincare…",
+      "search": "Search"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "benefits": "Why you'll love it",
+      "buy_it_now": "Buy it now",
+      "complete_the_ritual": "Complete the Ritual",
+      "delivery_returns": "Delivery & returns",
+      "frequently_bought": "Frequently bought together",
+      "how_to_use": "How to use",
+      "ingredients": "Ingredients",
+      "pairs_well_with": "Pairs well with",
+      "price_on_enquiry": "Price on enquiry",
+      "quantity": "Quantity",
+      "reviews": "reviews",
+      "sample_reviews_note": "Sample reviews — replace with real reviews in Shopify admin.",
+      "sold_out": "Sold out",
+      "you_may_also_like": "You may also like"
+    }
+  },
+  "quick_view": {
+    "title": "Quick view",
+    "view_full": "View full product",
+    "close": "Close quick view"
+  },
+  "wishlist": {
+    "add": "Save to wishlist",
+    "saved": "Saved to wishlist",
+    "title": "Your wishlist",
+    "empty": "Your wishlist is empty.",
+    "count": "wishlist items"
+  },
+  "recently_viewed": {
+    "title": "Recently viewed",
+    "empty": "Products you view will appear here."
+  },
+  "gift_wrap": {
+    "label": "Add gift wrap",
+    "note": "Gift wrap is set up in Shopify admin."
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hours",
+    "mins": "mins",
+    "secs": "secs",
+    "ended": "Offer ended"
+  },
+  "popup": {
+    "heading": "Join the Glow Club",
+    "close": "Close"
+  },
+  "share": {
+    "label": "Share",
+    "copy_link": "Copy link",
+    "copied": "Copied!"
+  },
+  "size_guide": {
+    "title": "Size guide",
+    "link": "Size guide"
+  },
+  "gift_guide": {
+    "title": "Gift guide",
+    "shop_gifts": "Shop gifts"
+  },
+  "glow_club": {
+    "title": "Join the Glow Club",
+    "heading": "Join the Glow Club",
+    "subscribe": "Subscribe",
+    "success": "Thank you for joining!"
+  },
+  "blog": {
+    "title": "Journal",
+    "read_more": "Read more",
+    "back": "Back to journal"
+  },
+  "account": {
+    "title": "My account",
+    "login": "Log in",
+    "register": "Create account",
+    "logout": "Log out",
+    "addresses": "Addresses",
+    "orders": "Orders",
+    "order": "Order",
+    "details": "Account details"
+  },
+  "login": {
+    "title": "Log in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Log in",
+    "forgot": "Forgot your password?",
+    "create_account": "Create account"
+  },
+  "register": {
+    "title": "Create account",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Create account"
+  },
+  "addresses": {
+    "title": "Addresses",
+    "add_new": "Add a new address",
+    "default": "Default address",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "order": {
+    "title": "Order",
+    "number": "Order number",
+    "date": "Date",
+    "total": "Total",
+    "status": "Status",
+    "items": "Items"
+  },
+  "contact": {
+    "title": "Contact us",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "phone": "Phone",
+    "hours": "Mon–Sat, 09:00–17:00"
+  },
+  "shipping": {
+    "title": "Shipping",
+    "note": "Delivery options and times are shown at checkout."
+  },
+  "cart": {
+    "gift_wrap": "Add gift wrap",
+    "note": "Add a note to your order",
+    "note_placeholder": "Anything we should know?"
+  }
+}

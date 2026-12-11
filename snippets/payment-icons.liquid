@@ -1,0 +1,11 @@
+{% comment %}payment-icons.liquid — Text badges only (not invented logos). Payment methods are set by your Shopify payment settings.{% endcomment %}
+{%- if settings.show_payment_icons -%}
+  <div class="payment-icons" aria-label="Accepted payment methods">
+    <span class="payment-badge">Visa</span>
+    <span class="payment-badge">Mastercard</span>
+    <span class="payment-badge">Verve</span>
+    <span class="payment-badge">Paystack</span>
+    <span class="payment-badge">Flutterwave</span>
+  </div>
+  <p class="muted small">Payment methods are set by your Shopify payment settings.</p>
+{%- endif -%}

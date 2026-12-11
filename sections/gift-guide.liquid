@@ -1,0 +1,37 @@
+<section><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <p>{{ section.settings.intro }}</p>
+  <div class="grid" style="margin-top: 20px;">
+    <article class="card">
+      <div class="card__media"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80" width="800" height="800" alt="Skin Confidence Duo — placeholder image, replace with a real Xtelle photo in the theme editor" loading="lazy"></div>
+      <p class="eyebrow">Gift idea</p>
+      <h3>Skin Confidence Duo</h3>
+      <p class="muted">Two everyday essentials to start a simple, consistent ritual.</p>
+      <p class="price">Price on enquiry</p>
+      <a class="button button--ghost button--small" href="{{ routes.all_products_collection_url }}">Shop the duo</a>
+    </article>
+    <article class="card">
+      <div class="card__media"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80" width="800" height="800" alt="Glow Ritual set — placeholder image, replace with a real Xtelle photo in the theme editor" loading="lazy"></div>
+      <p class="eyebrow">Gift idea</p>
+      <h3>Glow Ritual set</h3>
+      <p class="muted">The full ritual in one gift — cleanse, moisturise, refine.</p>
+      <p class="price">Price on enquiry</p>
+      <a class="button button--ghost button--small" href="{{ routes.all_products_collection_url }}">Shop the ritual set</a>
+    </article>
+    <article class="card">
+      <div class="card__media"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80" width="800" height="800" alt="XS Skin Glow Oil gift — placeholder image, replace with a real Xtelle photo in the theme editor" loading="lazy"></div>
+      <p class="eyebrow">Gift idea</p>
+      <h3>Glow Oil gift</h3>
+      <p class="muted">XS Skin Glow Oil, 200ml — the gift everyone asks about.</p>
+      <p class="price">₦20,000</p>
+      <a class="button button--primary button--small" href="/products/xs-skin-glow-oil">Shop the Glow Oil</a>
+    </article>
+  </div>
+</div></section>
+{% schema %}
+{"name": "Gift guide", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Give the glow"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Gifts they will actually use."},
+  {"type": "textarea", "id": "intro", "label": "Intro", "default": "Three gift ideas for the skincare lover in your life — or for yourself. Only the Glow Oil price is shown here; other gift prices are set in Shopify admin."}
+], "presets": [{"name": "Gift guide"}]}
+{% endschema %}

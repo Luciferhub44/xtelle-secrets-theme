@@ -17,6 +17,8 @@
   {% render 'meta-tags' %}
   {{ content_for_header }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ 'theme-sections.css' | asset_url | stylesheet_tag }}
+  {{ 'theme-product.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"{{ shop.name | escape }}","url":"{{ shop.url }}","sameAs":["https://instagram.com/xtelle_secrets/"]}
@@ -31,6 +33,7 @@
   </main>
   {% section 'footer' %}
   {% render 'cart-drawer' %}
+  {% render 'quick-view' %}
   <div id="search-overlay" class="search-overlay" hidden>
     <div class="search-overlay__inner">
       <button class="search-overlay__close" data-close-search aria-label="Close search">&times;</button>
@@ -41,6 +44,6 @@
       <p class="muted">Try “Glow Oil”, “Scrub” or “Caramel”.</p>
     </div>
   </div>
-  <script>window.theme = { moneyFormat: {{ shop.money_format | json }}, freeShippingThreshold: {{ settings.free_shipping_threshold | default: 50000 | json }}, routes: { cartAdd: {{ routes.cart_add_url | json }}, cart: {{ routes.cart_url | json }}, cartChange: {{ routes.cart_change_url | json }} };</script>
+  <script>window.theme = { moneyFormat: {{ shop.money_format | json }}, popupEnabled: {{ settings.popup_enabled | default: false | json }}, freeShippingThreshold: {{ settings.free_shipping_threshold | default: 50000 | json }}, routes: { cartAdd: {{ routes.cart_add_url | json }}, cart: {{ routes.cart_url | json }}, cartChange: {{ routes.cart_change_url | json }} };</script>
 </body>
 </html>
