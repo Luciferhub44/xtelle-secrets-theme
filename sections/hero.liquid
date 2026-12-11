@@ -1,0 +1,44 @@
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading_line_1 }}<br>{{ section.settings.heading_line_2 }} <em>{{ section.settings.heading_accent }}</em><br>{{ section.settings.heading_line_3 }}</h1>
+      <p class="lede">{{ section.settings.subheading }}</p>
+      <p>{{ section.settings.supporting }}</p>
+      <div class="hero-cta">
+        <a class="button button--primary" href="{{ section.settings.cta_link }}">{{ section.settings.cta_text }} →</a>
+        <a class="button button--ghost" href="{{ section.settings.cta_2_link }}">{{ section.settings.cta_2_text }}</a>
+      </div>
+      <div class="stats">
+        <div><strong>{{ settings.years_in_business }} years</strong><span class="muted">of Xtelle Secrets, 2018–2026</span></div>
+        <div><strong>{{ settings.community_size }}</strong><span class="muted">community on Instagram</span></div>
+        <div><strong>Mon–Sat</strong><span class="muted">{{ settings.hours }}, Lagos</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: alt: section.settings.image_alt }}
+      {%- else -%}
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80" width="1400" height="1050" alt="Woman with healthy, glowing skin — placeholder lifestyle image, replace with a real Xtelle photo in the theme editor">
+      {%- endif -%}
+    </div>
+  </div>
+  <p class="wordmark-big" aria-hidden="true">XTELLE</p>
+</div>
+{% schema %}
+{"name": "Hero", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Xtelle Secrets · Lagos, Nigeria · Est. 2018"},
+  {"type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Your skin."},
+  {"type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "Your"},
+  {"type": "text", "id": "heading_accent", "label": "Heading accent (italic)", "default": "ritual."},
+  {"type": "text", "id": "heading_line_3", "label": "Heading line 3", "default": "Your glow."},
+  {"type": "textarea", "id": "subheading", "label": "Subheading", "default": "Not perfection. Not filters. Just healthy-looking skin, a consistent routine, and soft glow energy."},
+  {"type": "textarea", "id": "supporting", "label": "Supporting line", "default": "We're not here to change your skin. We're here to help you care for it beautifully."},
+  {"type": "text", "id": "cta_text", "label": "Button 1 text", "default": "Shop the collection"},
+  {"type": "url", "id": "cta_link", "label": "Button 1 link", "default": "/collections/all"},
+  {"type": "text", "id": "cta_2_text", "label": "Button 2 text", "default": "Find your ritual"},
+  {"type": "url", "id": "cta_2_link", "label": "Button 2 link", "default": "/pages/rituals"},
+  {"type": "image_picker", "id": "image", "label": "Hero image (replace the Unsplash placeholder with a real Xtelle photo)"},
+  {"type": "text", "id": "image_alt", "label": "Hero image alt text", "default": "Woman with healthy, glowing skin"}
+]}
+{% endschema %}

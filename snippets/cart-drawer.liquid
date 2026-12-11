@@ -1,0 +1,19 @@
+{% comment %}cart-drawer.liquid — slide-in bag with free-shipping progress + upsells. Checkout goes to Shopify.{% endcomment %}
+<div id="cart-drawer" class="drawer-overlay" hidden role="dialog" aria-label="Your bag" aria-modal="true">
+  <aside class="drawer">
+    <div class="drawer__head"><h2>Your bag <span data-cart-count>0</span></h2><button data-close-cart aria-label="Close bag">✕</button></div>
+    <div id="shipping-bar-message" class="small muted">Free Lagos delivery on orders over {{ settings.free_shipping_threshold | money }}</div>
+    <div class="shipping-bar"><div id="shipping-bar-fill" class="shipping-bar__fill"></div></div>
+    <p id="cart-empty">Your bag is empty. <a href="{{ routes.all_products_collection_url }}">Browse the shop →</a></p>
+    <ul id="cart-drawer-items" class="cart-list"></ul>
+    <div id="cart-footer" hidden>
+      <p class="cart-total"><span>Subtotal</span><strong id="cart-subtotal"></strong></p>
+      <p class="muted small">Delivery and taxes calculated at checkout.</p>
+      {% render 'upsell', context: 'cart' %}
+      <form action="{{ routes.cart_url }}" method="post" style="margin-top:16px">
+        <button type="submit" name="checkout" class="button button--primary button--block">Checkout →</button>
+      </form>
+      <p style="text-align:center"><button class="link-btn" data-close-cart>Continue shopping</button></p>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xtelle Secrets — Theme Preview (static mock, not the Shopify theme)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6EFE3;--cream2:#EFE3CE;--cocoa:#2B1D12;--brown:#3A2415;--burnt:#A8622C;--gold:#C9A227;--ink:#241A12;--muted:#6B5B4C;--line:#E3D5BE;--white:#FFFDF8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05}h1{font-size:clamp(2.6rem,7vw,5rem);text-transform:uppercase;margin:.4rem 0 1rem}h1 em,h2 em{font-style:italic;text-transform:none;color:var(--burnt)}h2{font-size:clamp(1.9rem,4.5vw,3rem)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.muted{color:var(--muted)}.small{font-size:.9rem}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:var(--burnt)}
+.preview-banner{background:#FFF3D6;border-bottom:2px solid #E8C97A;padding:12px 20px;text-align:center;font-weight:600}
+.announcement{background:var(--cocoa);color:var(--cream);text-align:center;padding:9px;font-size:.88rem;font-weight:600}
+header{position:sticky;top:0;background:rgba(246,239,227,.96);border-bottom:1px solid var(--line);z-index:40}
+.header-inner{display:flex;align-items:center;gap:22px;padding:14px 20px}.wordmark{font-family:Fraunces,serif;font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-decoration:none;color:var(--cocoa)}.wordmark span{font-style:italic;color:var(--burnt)}
+nav{margin-left:auto;display:flex;gap:20px}nav a{text-decoration:none;font-weight:600;color:inherit}
+.btn{display:inline-block;background:var(--burnt);color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--burnt);cursor:pointer;font:inherit}.btn.ghost{background:transparent;color:var(--cocoa);border-color:var(--cocoa)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:48px 0}.hero-img{border-radius:24px;overflow:hidden;min-height:420px}.hero-img img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:28px 0}.stats strong{font-family:Fraunces,serif;font-size:2rem;display:block;color:var(--burnt)}
+.wordmark-big{font-family:Fraunces,serif;font-size:clamp(3.4rem,11vw,9rem);line-height:.9;color:var(--cocoa);opacity:.14;text-align:center;white-space:nowrap;overflow:hidden}
+section{padding:44px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tile{position:relative;min-height:190px;border-radius:12px;background:linear-gradient(135deg,#3A2415,#A8622C 55%,#D9A05B);display:flex;align-items:center;justify-content:center;color:var(--cream);font-family:Fraunces,serif;font-size:3rem;font-weight:700}
+.badge{position:absolute;top:10px;left:10px;background:var(--cream);color:var(--cocoa);font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;font-family:Inter,sans-serif}
+.stars{color:var(--gold)}.price{font-weight:800}.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-weight:700}
+.ritual{background:var(--brown);color:var(--cream);border-radius:20px;padding:26px}.ritual h3{color:#fff}.ritual p{color:#EADFCB}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.photo{border-radius:20px;overflow:hidden;min-height:320px}.photo img{width:100%;height:100%;object-fit:cover}
+.quote{font-family:Fraunces,serif;font-size:1.5rem}.review{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.review blockquote{margin:0 0 12px;font-family:Fraunces,serif;font-size:1.15rem}
+.note{background:#FFF3D6;border:1px solid #E8C97A;border-radius:10px;padding:10px 14px;font-size:.88rem}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700;font-family:Fraunces,serif;font-size:1.1rem}
+.newsletter{background:var(--brown);color:var(--cream);border-radius:24px;padding:40px;text-align:center}.newsletter h2{color:#fff}.newsletter input{padding:13px 16px;border-radius:999px;border:0;font:inherit;min-width:220px}
+footer{background:var(--cocoa);color:var(--cream);padding:48px 0 24px;margin-top:40px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:28px}footer a{color:#F3E7D3}footer h3{color:var(--gold);font-size:1rem;letter-spacing:.1em;text-transform:uppercase}
+.drawer{position:fixed;inset:0;background:rgba(43,29,18,.55);z-index:60;display:none;justify-content:flex-end}.drawer.open{display:flex}.drawer aside{background:var(--cream);width:min(440px,100%);height:100%;overflow:auto;padding:22px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--burnt);width:40%}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:36px}.pill{padding:10px 16px;border-radius:999px;border:1px solid var(--cocoa);background:#fff;cursor:pointer;font-weight:700}.pill.active{background:var(--cocoa);color:#fff}
+@media(max-width:860px){.hero,.split,.pdp{grid-template-columns:1fr}.grid,.trust{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:560px){.grid,.trust{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="preview-banner">STATIC PREVIEW — this page mocks the Xtelle Secrets Shopify theme's home + product look for review. It is <strong>not</strong> the theme itself (no Liquid, no Shopify checkout). The real theme is the Liquid code in this repo; install it via Shopify Themes.</div>
+<div class="announcement" id="ann">Free Lagos delivery on orders over ₦50,000</div>
+<header><div class="wrap header-inner">
+  <a class="wordmark" href="#">XTELLE <span>Secrets</span></a>
+  <nav><a href="#">Shop</a><a href="#">Rituals</a><a href="#">Our Story</a><a href="#">Contact &amp; FAQ</a></nav>
+  <div style="margin-left:auto;display:flex;gap:8px"><button class="btn ghost" style="padding:9px 16px" onclick="alert('Search is part of the Shopify theme.')">Search</button><button class="btn" style="padding:9px 16px;background:var(--cocoa)" onclick="openDrawer()">Bag (<span id="bag-count">1</span>)</button></div>
+</div></header>
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Xtelle Secrets · Lagos, Nigeria · Est. 2018</p>
+      <h1>Your skin.<br>Your <em>ritual.</em><br>Your glow.</h1>
+      <p style="font-size:1.15rem;max-width:34rem">Not perfection. Not filters. Just healthy-looking skin, a consistent routine, and soft glow energy.</p>
+      <p>We&rsquo;re not here to change your skin. We&rsquo;re here to help you care for it beautifully.</p>
+      <p><a class="btn" href="#shop">Shop the collection →</a> <a class="btn ghost" href="#rituals">Find your ritual</a></p>
+      <div class="stats"><div><strong>8 years</strong><span class="muted">of Xtelle Secrets, 2018–2026</span></div><div><strong>23K</strong><span class="muted">community on Instagram</span></div><div><strong>Mon–Sat</strong><span class="muted">09:00–17:00, Lagos</span></div></div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80" alt="Woman with healthy, glowing skin — placeholder lifestyle image"></div>
+  </div>
+  <p class="wordmark-big" aria-hidden="true">XTELLE</p>
+</div>
+
+<section id="shop"><div class="wrap">
+  <p class="eyebrow">Bestsellers</p><h2>Loved, repurchased, <em>glowed with.</em></h2>
+  <div class="grid">
+    <article class="card"><div class="tile"><span class="badge">Bestseller</span>SG</div><h3>XS Skin Glow Oil</h3><p class="stars">★★★★★ <span class="muted small">4.9</span></p><p class="muted small">Deeply nourishes, hydrates and repairs.</p><p class="price">₦20,000</p><button class="btn" onclick="openDrawer()">Quick add</button></article>
+    <article class="card"><div class="tile"><span class="badge">New</span>TR</div><h3>Tone Refining Body Oil</h3><p class="stars">★★★★★</p><p class="muted small">Brightens. Evens. Refines.</p><p class="price" style="color:var(--muted);font-size:.95rem">Price on enquiry</p><button class="btn" onclick="openDrawer()">Quick add</button></article>
+    <article class="card"><div class="tile">CS</div><h3>XS Coffee Scrub</h3><p class="stars">★★★★★</p><p class="muted small">Exfoliates dull skin, leaves skin glowing.</p><p class="price" style="color:var(--muted);font-size:.95rem">Price on enquiry</p><button class="btn" onclick="openDrawer()">Quick add</button></article>
+    <article class="card"><div class="tile"><span class="badge">For dark / brown skin</span>CG</div><h3>XS Caramel Glow Lotion</h3><p class="stars">★★★★★</p><p class="muted small">Deep moisture with a warm caramel glow.</p><p class="price" style="color:var(--muted);font-size:.95rem">Price on enquiry</p><button class="btn" onclick="openDrawer()">Quick add</button></article>
+  </div>
+  <p class="muted small" style="margin-top:14px">Only XS Skin Glow Oil has a verified price (₦20,000 / 200ml, ₦10,500 / 100ml). Other products are priced in Shopify admin — no prices invented.</p>
+  <div class="trust" style="margin-top:24px"><div>🔒 Secure checkout</div><div>🚚 Lagos delivery</div><div>✦ Authentic Xtelle products</div><div>↩ Easy returns</div></div>
+</div></section>
+
+<section id="rituals" style="background:var(--cream2)"><div class="wrap">
+  <p class="eyebrow">Rituals, not shelves</p><h2>You don&rsquo;t need a shelf full of products.<br>You need the right products <em>for YOUR routine.</em></h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <article class="ritual"><h3>Glow Ritual</h3><p><em>Your everyday soft-glow routine.</em></p><p>Cleanse, glow, moisturise.</p></article>
+    <article class="ritual"><h3>Even Tone Ritual</h3><p><em>Brighten. Even. Refine.</em></p><p>A steady routine for a brighter, more even-looking tone.</p></article>
+    <article class="ritual"><h3>Clear Skin Ritual</h3><p><em>Calm, clear, consistent.</em></p><p>Gentle care for skin prone to breakouts.</p></article>
+    <article class="ritual"><h3>Caramel Glow Ritual</h3><p><em>Made for dark and brown skin.</em></p><p>Rich moisture and a warm caramel glow.</p></article>
+    <article class="ritual"><h3>Tone Refining Ritual</h3><p><em>Brightens. Evens. Refines.</em></p><p>Tone-refining body care for an even glow.</p></article>
+    <article class="ritual"><h3>Skin Confidence Duo</h3><p><em>Two steps. Every day.</em></p><p>Cleanse, nourish, show up for yourself.</p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Product page — preview</p><h2>XS Skin Glow Oil</h2>
+  <div class="pdp">
+    <div class="photo"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80" alt="Skincare product — placeholder lifestyle image"></div>
+    <div>
+      <p class="stars">★★★★★ 4.9 · 128 reviews (sample)</p>
+      <p class="price" style="font-size:1.5rem" id="pdp-price">₦20,000</p>
+      <p><strong>Choose your size</strong></p>
+      <p><button class="pill active" onclick="setSize(this,20000)">200ml — ₦20,000</button> <button class="pill" onclick="setSize(this,10500)">100ml — ₦10,500</button></p>
+      <p class="note" style="color:var(--burnt);font-weight:700">Low stock — selling fast in Lagos.</p>
+      <ul><li>Deeply nourishes, hydrates and repairs</li><li>Leaves a soft, healthy glow</li><li>Lightweight. Non-greasy. Suitable for all skin types.</li></ul>
+      <p><button class="btn" onclick="openDrawer()">Add to bag</button> <button class="btn ghost" onclick="alert('In the real theme, Buy it now goes straight to Shopify checkout.')">Buy it now</button></p>
+      <details><summary>How to use</summary><p>Apply on damp skin after your shower. Mix a few drops into your body lotion for extra glow.</p></details>
+      <details><summary>Complete the Ritual — bundle &amp; save 10%</summary><p>Glow Ritual set: Herbal Soap + Glow Oil + Radiant Face Cream. In the theme, tick the items and add them all in one click.</p></details>
+      <details><summary>Delivery &amp; returns</summary><p>Free Lagos delivery on orders over ₦50,000. Easy returns within 7 days.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="photo"><img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80" alt="Founder story — placeholder lifestyle image"></div>
+  <div><p class="eyebrow">Our story · Adaeze, Queen Xtelle</p><h2>Healthy skin takes care, <em>not punishment.</em></h2><p class="quote">“Consistency more than perfection.”</p><p>Xtelle Secrets began in Lagos in 2018. Eight years on, around 23,000 people follow @xtelle_secrets for real skincare tips and beauty secrets, for everyone.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Reviews</p><h2>What our community <em>says.</em></h2>
+  <p class="note"><strong>Sample reviews</strong> — placeholders written for the theme demo. Replace with real reviews in Shopify admin before launch.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
+    <article class="review"><p class="stars">★★★★★</p><blockquote>“My skin has never felt this soft. The Glow Oil sinks in and the glow lasts all day.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Lagos</span></p></article>
+    <article class="review"><p class="stars">★★★★★</p><blockquote>“I finally have a routine I can stick to. Cleanse, oil, done — and my skin shows it.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Abuja</span></p></article>
+    <article class="review"><p class="stars">★★★★★</p><blockquote>“The box alone made my day — Your glow has arrived. And it did.”</blockquote><p><strong>Sample Customer</strong><br><span class="muted small">Verified buyer · Lagos</span></p></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Questions</p><h2>Before you <em>ask.</em></h2>
+  <details><summary>How do I order?</summary><p>Add products to your bag and check out securely with Shopify checkout.</p></details>
+  <details><summary>Why do some products not show a price?</summary><p>Only the XS Skin Glow Oil price is published (₦20,000 / 200ml, ₦10,500 / 100ml). Other prices are set in Shopify admin.</p></details>
+  <details><summary>What changed in the October 2026 rebrand?</summary><p>Whitening Body Oil is now Tone Refining Body Oil — Brightens. Evens. Refines. — and Goat Milk Face Soap is now the Goat Milk Cleansing Bar.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="newsletter">
+  <p class="eyebrow" style="color:#D9A05B">Join 23K glow-getters</p><h2>Glow notes, straight to your inbox.</h2>
+  <p><input type="email" placeholder="Your email address" aria-label="Email address"> <button class="btn" onclick="alert('Newsletter signup is wired to Shopify customers in the real theme.')">Join the glow list</button></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap footer-grid">
+  <div><p class="wordmark" style="color:var(--cream)">XTELLE <span>Secrets</span></p><p>Your skin. Your ritual. Your glow.</p><p>Every box says “YOUR GLOW HAS ARRIVED”.</p></div>
+  <div><h3>Shop</h3><p><a href="#shop">All products</a></p><p><a href="#rituals">Rituals</a></p></div>
+  <div><h3>Visit us</h3><p>Lagos, Nigeria</p><p>Mon–Sat, 09:00–17:00</p><p><a href="tel:+2349078728561">+234 907 872 8561</a></p><p><a href="https://instagram.com/xtelle_secrets/" target="_blank" rel="noreferrer">@xtelle_secrets ↗</a></p></div>
+  <div><h3>Good to know</h3><p>Healthy skin takes care, not punishment.</p><p>Secure checkout powered by Shopify.</p></div>
+</div><div class="wrap" style="border-top:1px solid #4A3524;margin-top:32px;padding-top:18px;font-size:.9rem;color:#D8C6AC">© 2026 Xtelle Secrets, Lagos. xtellesecrets.com</div></footer>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeDrawer()"><aside>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your bag (1)</h2><button onclick="closeDrawer()" aria-label="Close bag">✕</button></div>
+  <p class="muted small">You're ₦30,000 away from free Lagos delivery</p>
+  <div class="bar"><i></i></div>
+  <p style="margin-top:16px"><strong>XS Skin Glow Oil</strong> · 200ml<br><span class="muted">₦20,000 × 1</span></p>
+  <h3>Frequently bought together</h3>
+  <p>XS Coffee Scrub — Price on enquiry · <button class="btn ghost" style="padding:6px 12px">Add</button></p>
+  <p>Goat Milk Cleansing Bar — Price on enquiry · <button class="btn ghost" style="padding:6px 12px">Add</button></p>
+  <p style="display:flex;justify-content:space-between"><span>Subtotal</span><strong>₦20,000</strong></p>
+  <button class="btn" style="width:100%" onclick="alert('Demo drawer only. In the real theme, Checkout goes to Shopify checkout.')">Checkout →</button>
+  <p style="text-align:center"><button onclick="closeDrawer()" style="background:none;border:0;color:var(--burnt);text-decoration:underline;cursor:pointer">Continue shopping</button></p>
+</aside></div>
+<script>
+var msgs=["Free Lagos delivery on orders over ₦50,000","Your skin. Your ritual. Your glow.","New: Tone Refining Body Oil — Brightens. Evens. Refines."],i=0;
+setInterval(function(){i=(i+1)%msgs.length;document.getElementById('ann').textContent=msgs[i];},5000);
+function openDrawer(){document.getElementById('drawer').classList.add('open');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+function setSize(btn,price){document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active');});btn.classList.add('active');document.getElementById('pdp-price').textContent='₦'+price.toLocaleString('en-NG');}
+</script>
+</body>
+</html>

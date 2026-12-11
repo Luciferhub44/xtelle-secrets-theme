@@ -1,0 +1,17 @@
+{% comment %}upsell.liquid — cross-sells. `context` = 'cart' or 'product'. Uses the frontpage/all-products collection; merchants should set a "You may also like" collection in Shopify admin.{% endcomment %}
+{%- assign upsell_collection = collections['frontpage'] -%}
+{%- if upsell_collection.products.size > 0 -%}
+  <div class="upsell">
+    <h3 style="font-size:1.05rem">{% if context == 'cart' %}Frequently bought together{% else %}You may also like{% endif %}</h3>
+    {%- for p in upsell_collection.products limit: 3 -%}
+      {%- if product and p.id == product.id -%}{% continue %}{%- endif -%}
+      <div class="bundle__item">
+        {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 128 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+        <span style="flex:1"><a href="{{ p.url }}"><strong>{{ p.title }}</strong></a><br><span class="muted small">{%- if p.price > 0 -%}{{ p.price | money }}{%- else -%}Price on enquiry{%- endif -%}</span></span>
+        {%- if p.available -%}
+          <form action="{{ routes.cart_add_url }}" method="post"><input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="button button--small">Add</button></form>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

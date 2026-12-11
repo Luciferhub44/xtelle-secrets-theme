@@ -1,0 +1,18 @@
+<section><div class="wrap">
+  <p class="eyebrow">Bundle &amp; save</p>
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.subheading }}</p>
+  {%- if section.settings.collection != blank and section.settings.collection.products.size > 0 -%}
+    {% render 'bundle', ritual_products: section.settings.collection.products, discount_percent: section.settings.discount_percent %}
+  {%- else -%}
+    <div class="notice"><p><strong>Pick a ritual collection</strong> in this section's settings (e.g. a "Glow Ritual" collection in Shopify admin) and the bundle builder will appear here with checkboxes, a combined price and one-click add-all.</p></div>
+  {%- endif -%}
+</div></section>
+{% schema %}
+{"name": "Bundle builder", "settings": [
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Complete the Ritual — and save."},
+  {"type": "textarea", "id": "subheading", "label": "Subheading", "default": "Buy the ritual set together and save on the full routine. Tick what you need, add it all in one click."},
+  {"type": "collection", "id": "collection", "label": "Ritual collection"},
+  {"type": "range", "id": "discount_percent", "label": "Bundle saving (%) — apply as a Shopify discount at checkout", "min": 0, "max": 25, "step": 5, "default": 10}
+]}
+{% endschema %}

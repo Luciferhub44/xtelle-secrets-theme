@@ -1,0 +1,8 @@
+{%- assign messages = '' -%}
+{%- if settings.announcement_text_1 != blank -%}{%- assign messages = messages | append: settings.announcement_text_1 | append: '|' -%}{%- endif -%}
+{%- if settings.announcement_text_2 != blank -%}{%- assign messages = messages | append: settings.announcement_text_2 | append: '|' -%}{%- endif -%}
+{%- if settings.announcement_text_3 != blank -%}{%- assign messages = messages | append: settings.announcement_text_3 -%}{%- endif -%}
+<div class="announcement-bar" {% if settings.announcement_rotate %}data-announcement-rotate data-seconds="{{ settings.announcement_rotate_seconds | default: 5 }}" data-messages="{{ messages | split: '|' | json }}"{% endif %}>
+  {{ settings.announcement_text_1 | default: 'Free Lagos delivery on orders over ₦50,000' }}
+</div>
+{% schema %}{"name": "Announcement bar", "settings": [{"type": "checkbox", "id": "show", "label": "Show announcement bar", "default": true}]}{% endschema %}

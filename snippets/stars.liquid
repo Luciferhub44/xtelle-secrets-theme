@@ -1,0 +1,6 @@
+{% comment %}stars.liquid — expects `rating` (0–5) and optional `count`.{% endcomment %}
+{%- assign r = rating | default: 5 | round -%}
+<p class="stars" aria-label="Rated {{ rating | default: 5 }} out of 5 stars">
+  {%- for i in (1..5) -%}{%- if i <= r -%}★{%- else -%}☆{%- endif -%}{%- endfor -%}
+  {%- if count and count > 0 -%}<span class="muted small"> {{ count }} reviews</span>{%- endif -%}
+</p>

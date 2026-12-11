@@ -1,0 +1,32 @@
+{% comment %}product-card.liquid — expects `product`. Uses placeholder imagery when no product media exists.{% endcomment %}
+<article class="card">
+  <a class="card__media" href="{{ product.url }}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', alt: product.title }}
+    {%- else -%}
+      <span class="monogram">{{ product.title | remove: 'XS ' | remove: 'Xtelle ' | truncate: 2, '' | upcase }}</span>
+    {%- endif -%}
+    {%- if product.compare_at_price > product.price -%}<span class="badge badge--sale">Sale</span>
+    {%- elsif product.tags contains 'Bestseller' -%}<span class="badge">Bestseller</span>
+    {%- elsif product.tags contains 'New' -%}<span class="badge">New</span>
+    {%- elsif product.tags contains 'Back in stock' -%}<span class="badge">Back in stock</span>{%- endif -%}
+  </a>
+  <h3><a href="{{ product.url }}" style="text-decoration:none">{{ product.title }}</a></h3>
+  {%- assign _rating = product.metafields.reviews.rating.value | default: 4.9 -%}
+  {%- assign _count = product.metafields.reviews.count.value | default: 0 -%}
+  {% render 'stars', rating: _rating, count: _count %}
+  <p class="muted small">{{ product.description | strip_html | truncate: 90 }}</p>
+  {% render 'price', product: product %}
+  <div class="card__actions">
+    {%- if product.available -%}
+      <form action="{{ routes.cart_add_url }}" method="post" style="display:contents">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="button button--primary button--small">Quick add</button>
+      </form>
+    {%- else -%}
+      <button class="button button--small" disabled>Sold out</button>
+    {%- endif -%}
+    <a class="button button--ghost button--small" href="{{ product.url }}">View</a>
+  </div>
+</article>

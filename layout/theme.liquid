@@ -1,0 +1,46 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_cocoa }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {% render 'meta-tags' %}
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"{{ shop.name | escape }}","url":"{{ shop.url }}","sameAs":["https://instagram.com/xtelle_secrets/"]}
+  </script>
+</head>
+<body class="template-{{ template.name }} gradient">
+  <a class="skip-to-content" href="#MainContent">Skip to content</a>
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+  {% render 'cart-drawer' %}
+  <div id="search-overlay" class="search-overlay" hidden>
+    <div class="search-overlay__inner">
+      <button class="search-overlay__close" data-close-search aria-label="Close search">&times;</button>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+        <input type="search" name="q" placeholder="Search skincare…" aria-label="Search products" autofocus>
+        <button type="submit" class="button button--primary">Search</button>
+      </form>
+      <p class="muted">Try “Glow Oil”, “Scrub” or “Caramel”.</p>
+    </div>
+  </div>
+  <script>window.theme = { moneyFormat: {{ shop.money_format | json }}, freeShippingThreshold: {{ settings.free_shipping_threshold | default: 50000 | json }}, routes: { cartAdd: {{ routes.cart_add_url | json }}, cart: {{ routes.cart_url | json }}, cartChange: {{ routes.cart_change_url | json }} };</script>
+</body>
+</html>

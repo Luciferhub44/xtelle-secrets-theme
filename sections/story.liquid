@@ -1,0 +1,26 @@
+<section><div class="wrap split">
+  <div class="photo">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: alt: section.settings.image_alt }}
+    {%- else -%}
+      <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80" width="1200" height="900" alt="Founder story — placeholder lifestyle image, replace with a real photo of Adaeze in the theme editor">
+    {%- endif -%}
+  </div>
+  <div>
+    <p class="eyebrow">Our story · Adaeze, Queen Xtelle</p>
+    <h2>Healthy skin takes care, <em>not punishment.</em></h2>
+    <p class="quote">“Consistency more than perfection.”</p>
+    <p>Xtelle Secrets began in Lagos in 2018, founded by Adaeze — Queen Xtelle (@queen_xtelle). Eight years on, a community of around 23,000 follows @xtelle_secrets for real skincare tips and beauty secrets, for everyone.</p>
+    <p>We&rsquo;re not here to change your skin. We&rsquo;re here to help you care for it beautifully.</p>
+    <p>In October 2026 we refreshed two names to say what we mean: Whitening Body Oil became Tone Refining Body Oil — “Brightens. Evens. Refines.” — and Goat Milk Face Soap became the Goat Milk Cleansing Bar, same gentle formula.</p>
+    <a class="button button--ghost" href="{{ section.settings.cta_link }}">{{ section.settings.cta_text }} →</a>
+  </div>
+</div></section>
+{% schema %}
+{"name": "Founder story", "settings": [
+  {"type": "text", "id": "cta_text", "label": "Button text", "default": "Meet Adaeze"},
+  {"type": "url", "id": "cta_link", "label": "Button link", "default": "/pages/our-story"},
+  {"type": "image_picker", "id": "image", "label": "Photo (replace the Unsplash placeholder with a real photo of Adaeze)"},
+  {"type": "text", "id": "image_alt", "label": "Photo alt text", "default": "Adaeze, founder of Xtelle Secrets"}
+]}
+{% endschema %}

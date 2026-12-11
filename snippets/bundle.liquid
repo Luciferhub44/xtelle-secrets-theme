@@ -1,0 +1,24 @@
+{% comment %}bundle.liquid — "Complete the Ritual" bundle builder. Expects `ritual_products` (array of products) and optional `discount_percent`. Adds all checked items in one click. The % saving is shown from compare-at / bundle price set in Shopify admin — see SHOPIFY.md.{% endcomment %}
+{%- assign discount = discount_percent | default: 10 -%}
+<div class="bundle">
+  <div>
+    <h3>Build your ritual — tick what you need</h3>
+    {%- for p in ritual_products -%}
+      <label class="bundle__item">
+        <input type="checkbox" checked data-variant-id="{{ p.selected_or_first_available_variant.id }}" data-price="{{ p.price }}" data-compare="{{ p.compare_at_price | default: p.price }}">
+        {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 128 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+        <span style="flex:1"><strong>{{ p.title }}</strong><br><span class="muted small">{{ p.description | strip_html | truncate: 70 }}</span></span>
+        <span class="price">{%- if p.price > 0 -%}{{ p.price | money }}{%- else -%}Price on enquiry{%- endif -%}</span>
+      </label>
+    {%- endfor -%}
+    <p class="muted small">Bundle saving of {{ discount }}% is applied as a Shopify discount at checkout (set up in Shopify admin → Discounts). See SHOPIFY.md.</p>
+  </div>
+  <div class="bundle__total">
+    <h3>Your ritual</h3>
+    <p class="cart-total"><span>Total</span><strong id="bundle-total"></strong></p>
+    <p id="bundle-save" class="stock-note"></p>
+    <button id="bundle-add-all" class="button button--primary button--block">Add ritual to bag</button>
+    <p class="muted small">One click adds every ticked product to your bag.</p>
+  </div>
+</div>
+<script>document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('.bundle__item input[type="checkbox"]').forEach(function (c) { c.dispatchEvent(new Event('change')); }); });</script>

@@ -1,0 +1,30 @@
+<section style="background:var(--cream2)"><div class="wrap">
+  <p class="eyebrow">Rituals, not shelves</p>
+  <h2>You don&rsquo;t need a shelf full of products.<br>You need the right products <em>for YOUR routine.</em></h2>
+  <div class="grid" style="margin-top:20px">
+    {%- for block in section.blocks -%}
+      <article class="ritual-card" {{ block.shopify_attributes }}>
+        <p class="eyebrow" style="color:#D9A05B">Ritual</p>
+        <h3>{{ block.settings.title }}</h3>
+        <p><em>{{ block.settings.tagline }}</em></p>
+        <p>{{ block.settings.description }}</p>
+        {%- if block.settings.link != blank -%}<a class="button button--primary" href="{{ block.settings.link }}">See the ritual →</a>{%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</div></section>
+{% schema %}
+{"name": "Rituals", "max_blocks": 6, "blocks": [{"type": "ritual", "name": "Ritual", "settings": [
+  {"type": "text", "id": "title", "label": "Ritual name", "default": "Glow Ritual"},
+  {"type": "text", "id": "tagline", "label": "Tagline", "default": "Your everyday soft-glow routine."},
+  {"type": "textarea", "id": "description", "label": "Description", "default": "Cleanse, glow, moisturise — the simple routine for soft, healthy-looking skin with a gentle glow."},
+  {"type": "url", "id": "link", "label": "Link", "default": "/pages/rituals"}
+]}], "presets": [{"name": "Rituals", "blocks": [
+  {"type": "ritual", "settings": {"title": "Glow Ritual", "tagline": "Your everyday soft-glow routine.", "description": "Cleanse, glow, moisturise — the simple routine for soft, healthy-looking skin with a gentle glow."}},
+  {"type": "ritual", "settings": {"title": "Even Tone Ritual", "tagline": "Brighten. Even. Refine.", "description": "A steady routine for a brighter, more even-looking tone — no harshness, just consistent care."}},
+  {"type": "ritual", "settings": {"title": "Clear Skin Ritual", "tagline": "Calm, clear, consistent.", "description": "Gentle cleansing and weekly care for skin prone to breakouts — care, not punishment."}},
+  {"type": "ritual", "settings": {"title": "Caramel Glow Ritual", "tagline": "Made for dark and brown skin.", "description": "Rich moisture and a warm caramel glow, made for dark and brown skin."}},
+  {"type": "ritual", "settings": {"title": "Tone Refining Ritual", "tagline": "Brightens. Evens. Refines.", "description": "The rebrand, the ritual: tone-refining body care for an even, refined-looking glow."}},
+  {"type": "ritual", "settings": {"title": "Skin Confidence Duo", "tagline": "Two steps. Every day. Show up for yourself.", "description": "A simple duo to start with — cleanse, nourish, and keep showing up for your skin."}}
+]}]}
+{% endschema %}

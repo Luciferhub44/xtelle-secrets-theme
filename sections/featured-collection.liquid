@@ -1,0 +1,24 @@
+<section><div class="wrap">
+  <div class="section-head">
+    <div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div>
+    <a class="button button--ghost" href="{{ section.settings.collection.url }}">Shop all →</a>
+  </div>
+  {%- if section.settings.collection != blank and section.settings.collection.products.size > 0 -%}
+    <div class="grid grid--4">
+      {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="notice"><p><strong>No products yet.</strong> Import <code>public/shopify-products.csv</code> in Shopify admin (Products → Import), then pick the collection in this section's settings. Only XS Skin Glow Oil has a verified price (₦20,000 / 200ml, ₦10,500 / 100ml) — leave other prices blank until Adaeze confirms them.</p></div>
+  {%- endif -%}
+  <div style="margin-top:24px">{% render 'trust-badges' %}</div>
+</div></section>
+{% schema %}
+{"name": "Featured collection", "settings": [
+  {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Bestsellers"},
+  {"type": "text", "id": "heading", "label": "Heading", "default": "Loved, repurchased, glowed with."},
+  {"type": "collection", "id": "collection", "label": "Collection"},
+  {"type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 12, "step": 4, "default": 8}
+]}
+{% endschema %}

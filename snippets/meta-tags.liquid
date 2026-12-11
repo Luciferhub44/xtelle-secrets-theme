@@ -1,0 +1,12 @@
+{% comment %}Renders meta / social tags.{% endcomment %}
+{%- if template.name == 'product' -%}
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{{ product.title | escape }}">
+  {%- if product.featured_media -%}<meta property="og:image" content="{{ product.featured_media | image_url: width: 1200 }}">{%- endif -%}
+{%- else -%}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title | escape }}">
+{%- endif -%}
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta name="twitter:card" content="summary_large_image">

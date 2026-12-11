@@ -1,0 +1,38 @@
+<div class="wrap" style="padding-top:32px;padding-bottom:40px">
+  <p class="eyebrow">Your bag</p>
+  <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Your <em>bag.</em></h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <ul class="cart-list">
+        {%- for item in cart.items -%}
+          <li>
+            {%- if item.image -%}<img src="{{ item.image | image_url: width: 128 }}" width="128" height="128" alt="{{ item.title }}">{%- endif -%}
+            <div style="flex:1"><strong><a href="{{ item.url }}">{{ item.product.title }}</a></strong>
+              {%- if item.variant.title != 'Default Title' -%}<br><span class="muted small">{{ item.variant.title }}</span>{%- endif -%}
+              <br><span class="muted">{{ item.final_price | money }}</span>
+              <div class="qty" style="margin-top:6px">
+                <button type="submit" name="updates[{{ item.key }}]" value="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">−</button>
+                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <button type="submit" name="updates[{{ item.key }}]" value="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <a href="{{ item.url_to_remove }}">Remove</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div style="max-width:420px;margin-left:auto">
+        <div class="shipping-bar"><div class="shipping-bar__fill" style="width:{{ cart.total_price | divided_by: settings.free_shipping_threshold | times: 100 | at_most: 100 }}%"></div></div>
+        <p class="muted small">{% if cart.total_price >= settings.free_shipping_threshold %}You've unlocked free Lagos delivery!{% else %}You're {{ settings.free_shipping_threshold | minus: cart.total_price | money }} away from free Lagos delivery.{% endif %}</p>
+        {% render 'upsell', context: 'cart' %}
+        <p class="cart-total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></p>
+        <p class="muted small">Delivery and taxes calculated at checkout.</p>
+        <button type="submit" name="checkout" class="button button--primary button--block">Checkout →</button>
+        <p style="text-align:center"><a href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+      </div>
+    </form>
+  {%- else -%}
+    <p>Your bag is empty.</p>
+    <a class="button button--primary" href="{{ routes.all_products_collection_url }}">Shop the collection →</a>
+  {%- endif -%}
+</div>
+{% schema %}{"name": "Cart", "settings": []}{% endschema %}

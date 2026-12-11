@@ -1,0 +1,6 @@
+{% comment %}price.liquid — expects `product`. Blank/zero price = price on enquiry (never invent a price).{% endcomment %}
+{%- if product.price and product.price > 0 -%}
+  <p class="price">{%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}{{ product.price | money }}</p>
+{%- else -%}
+  <p class="price price--on-enquiry">Price on enquiry — confirm in Shopify admin</p>
+{%- endif -%}
